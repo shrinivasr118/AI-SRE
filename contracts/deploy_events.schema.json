@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/deploy_event.schema.json",
+  "title": "DeployEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "service", "kind", "commit_sha", "timestamp", "actor"],
+  "properties": {
+    "event_id": {"type": "string", "pattern": "^dep-[a-z0-9-]+$"},
+    "service": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["code", "config", "flag", "rollback", "scale", "restart"]},
+    "commit_sha": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+    "previous_sha": {"type": ["string", "null"], "pattern": "^[0-9a-f]{7,40}$"},
+    "image": {"type": ["string", "null"]},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "actor": {"enum": ["ci", "human", "agent", "scenario_injector"]}
+  }
+}

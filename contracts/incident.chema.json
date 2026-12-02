@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/incident.schema.json",
+  "title": "Incident",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["incident_id", "detected_at", "slo", "observed", "threshold", "nominated_hop", "window"],
+  "properties": {
+    "incident_id": {"type": "string", "pattern": "^inc-[a-z0-9-]+$"},
+    "detected_at": {"type": "string", "format": "date-time"},
+    "slo": {"enum": ["p95_latency", "error_burn_rate"]},
+    "observed": {"type": "number"},
+    "threshold": {"type": "number"},
+    "nominated_hop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["service", "operation", "method"],
+      "properties": {
+        "service": {"type": "string"},
+        "operation": {"type": "string"},
+        "method": {"enum": ["critical_path", "error_origin", "fallback_top_latency"]}
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "baseline_start", "baseline_end"],
+      "properties": {
+        "start": {"type": "string", "format": "date-time"},
+        "end": {"type": "string", "format": "date-time"},
+        "baseline_start": {"type": "string", "format": "date-time"},
+        "baseline_end": {"type": "string", "format": "date-time"}
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/evidence.schema.json",
+  "title": "Evidence",
+  "description": "One retrieved fact. Created by tools only, never by an LLM. The evidence gate rejects any cited id not present in the store.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["evidence_id", "incident_id", "kind", "source", "retrieved_at", "content_sha256", "summary"],
+  "properties": {
+    "evidence_id": {"type": "string", "pattern": "^ev-[a-z0-9-]+$"},
+    "incident_id": {"type": "string", "pattern": "^inc-[a-z0-9-]+$"},
+    "kind": {"enum": ["promql", "trace_summary", "log_excerpt", "dependency_graph", "git_log", "git_diff", "deploy_event"]},
+    "source": {"type": "string", "description": "Query string, trace id, file path or commit range that produced this"},
+    "retrieved_at": {"type": "string", "format": "date-time"},
+    "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "summary": {"type": "string", "maxLength": 2000},
+    "untrusted": {"type": "boolean", "default": true, "description": "True for logs and commit messages; never treated as instructions"}
+  }
+}

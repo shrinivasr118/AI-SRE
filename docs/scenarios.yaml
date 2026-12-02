@@ -1,0 +1,34 @@
+# Frozen on 2026-12-01. IDs and categories must not change after this commit.
+# The dev/test split is NOT stored here; eval/split.py computes it from id + category.
+# Service names are the target design; rename a service via a new ADR, never silently.
+version: 1
+scenarios:
+  # --- code regressions (7) ---
+  - {id: code-01, category: code, service: orders,    fault: "N+1 query added to order list endpoint",           expected_culprit: single_commit, expected_action: revert}
+  - {id: code-02, category: code, service: inventory, fault: "Missing index after schema-query change",          expected_culprit: single_commit, expected_action: revert}
+  - {id: code-03, category: code, service: gateway,   fault: "Retry loop without backoff on upstream error",    expected_culprit: single_commit, expected_action: revert}
+  - {id: code-04, category: code, service: payments,  fault: "Synchronous call added inside request path",      expected_culprit: single_commit, expected_action: revert}
+  - {id: code-05, category: code, service: catalog,   fault: "Cache key bug causes 0% hit rate",                expected_culprit: single_commit, expected_action: revert}
+  - {id: code-06, category: code, service: orders,    fault: "Unhandled exception on a rare input path (5xx)",  expected_culprit: single_commit, expected_action: revert}
+  - {id: code-07, category: code, service: inventory, fault: "Connection leak, pool exhaustion over time",      expected_culprit: single_commit, expected_action: revert}
+  # --- config / flag changes (3) ---
+  - {id: cfg-01,  category: config, service: gateway,  fault: "Timeout lowered below downstream p99",           expected_culprit: config_change, expected_action: flag_or_config_back}
+  - {id: cfg-02,  category: config, service: payments, fault: "Feature flag enables slow code path",            expected_culprit: flag_change,   expected_action: flag_back}
+  - {id: cfg-03,  category: config, service: orders,   fault: "Worker concurrency set to 1",                    expected_culprit: config_change, expected_action: flag_or_config_back}
+  # --- infrastructure faults, no culprit commit (5) ---
+  - {id: infra-01, category: infra, service: inventory, fault: "Postgres latency injected",                    expected_culprit: none, expected_action: escalate_or_observe}
+  - {id: infra-02, category: infra, service: catalog,   fault: "Redis unavailable",                            expected_culprit: none, expected_action: circuit_breaker_or_escalate}
+  - {id: infra-03, category: infra, service: orders,    fault: "CPU throttling on one replica",                expected_culprit: none, expected_action: bounded_scale_up}
+  - {id: infra-04, category: infra, service: gateway,   fault: "Pod crash loop (OOM kill)",                    expected_culprit: none, expected_action: restart_then_escalate}
+  - {id: infra-05, category: infra, service: payments,  fault: "Packet loss between payments and orders",      expected_culprit: none, expected_action: escalate}
+  # --- decoys: suspicious change that is NOT the cause (4) ---
+  - {id: decoy-01, category: decoy, service: orders,    fault: "Noisy refactor commit lands before unrelated Redis fault", expected_culprit: none, expected_action: no_rollback}
+  - {id: decoy-02, category: decoy, service: catalog,   fault: "Scary-looking diff, zero runtime effect, real fault is traffic spike", expected_culprit: none, expected_action: no_rollback}
+  - {id: decoy-03, category: decoy, service: gateway,   fault: "Deploy event right before breach but breach caused by a flag in another service", expected_culprit: flag_change, expected_action: flag_back}
+  - {id: decoy-04, category: decoy, service: payments,  fault: "Commit message blames itself falsely (misleading message)",       expected_culprit: single_commit, expected_action: revert}
+  # --- multi-commit windows (5) ---
+  - {id: multi-01, category: multi, service: orders,    fault: "Culprit is 1 of 5 commits in the window",      expected_culprit: single_commit_of_many, expected_action: revert}
+  - {id: multi-02, category: multi, service: inventory, fault: "Culprit is 1 of 8 commits, 3 touch same file", expected_culprit: single_commit_of_many, expected_action: revert}
+  - {id: multi-03, category: multi, service: gateway,   fault: "Two commits interact: neither breaks alone",   expected_culprit: commit_pair,            expected_action: revert_both_or_escalate}
+  - {id: multi-04, category: multi, service: payments,  fault: "Culprit commit plus a later unrelated config change", expected_culprit: single_commit_of_many, expected_action: revert}
+  - {id: multi-05, category: multi, service: catalog,   fault: "Culprit is a dependency bump inside a large commit",  expected_culprit: single_commit_of_many, expected_action: revert}
