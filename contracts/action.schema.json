@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/action.schema.json",
+  "title": "Action",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["action_id", "incident_id", "tier", "type", "target", "dry_run", "status", "proposed_by", "evidence_ids"],
+  "properties": {
+    "action_id": {"type": "string", "pattern": "^act-[a-z0-9-]+$"},
+    "incident_id": {"type": "string", "pattern": "^inc-[a-z0-9-]+$"},
+    "tier": {"enum": [0, 1, 2]},
+    "type": {"enum": ["observe", "restart", "scale_up", "flag_revert", "circuit_breaker", "git_revert", "escalate"]},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["service"],
+      "properties": {
+        "service": {"type": "string"},
+        "commit_sha": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+        "flag": {"type": "string"},
+        "replicas": {"type": "integer", "minimum": 1}
+      }
+    },
+    "dry_run": {"type": "boolean"},
+    "inverse_action": {"type": ["object", "null"], "description": "Required for tier 1 and 2 when dry_run is false"},
+    "status": {"enum": ["proposed", "approved", "executing", "verified", "undone", "rejected", "failed"]},
+    "proposed_by": {"enum": ["policy_engine", "human"]},
+    "approved_by": {"type": ["string", "null"]},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "evidence_ids": {"type": "array", "items": {"type": "string", "pattern": "^ev-[a-z0-9-]+$"}, "minItems": 1}
+  },
+  "allOf": [
+    {"if": {"properties": {"tier": {"const": 2}}}, "then": {"properties": {"type": {"const": "git_revert"}}, "required": ["approved_by"]}},
+    {"if": {"properties": {"tier": {"enum": [1, 2]}, "dry_run": {"const": false}}}, "then": {"required": ["inverse_action"], "properties": {"inverse_action": {"type": "object"}}}}
+  ]
+}
