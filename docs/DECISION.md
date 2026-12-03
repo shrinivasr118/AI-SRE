@@ -62,3 +62,24 @@ Forbidden: "production-ready", any number not produced by our own runs, any nove
 - First public benchmark (default SREGym; spike decides).
 - Final ShopLab service count (6 vs 8, depends on team RAM).
 
+## ADR-0002: Close week-1 open decisions (2026-12-03)
+
+### LLM provider and cost cap
+- Provider/model: Local inference via Ollama (specific model selected in Week 3 after structured-output checks).
+- Monthly cost cap: `$0` USD (local-only inference, zero paid API spend).
+- Enforcement: a hard cap (`LLM_MONTHLY_COST_CAP_USD=0`) in the LLM client wrapper that refuses paid external API calls, paired with record/replay mode for deterministic tests.
+- Reason: zero API cost across 24 scenarios x 5 runs x arms (A1-A3), no external rate limits, and full reproducibility.
+
+### First public benchmark
+- Default: SREGym (per ADR-0001). Final go/no-go after the feasibility spike (Day 1/2 time-boxed spike).
+- Fallback: AIOpsLab on kind.
+
+### ShopLab service count
+- Decision: `6` services, based on measured host RAM (~15.3 GiB) and Docker WSL2 Engine memory (`11,483,639,808` bytes / ~10.7 GiB across 16 CPUs) in Step 1.
+- Reason: running 6 FastAPI services plus Postgres, Redis, OTel Collector, Prometheus, Jaeger, and local Ollama inference fits safely within ~10.7 GiB Docker memory without swapping or OOM kills.
+
+### ShopLab repository layout
+- ShopLab lives in its **own git repository/directory** (`shoplab/`), separate from this agent repo.
+- Reason: the agent's git log/diff tools and verified rollback must operate on the *target system's* history, not on the agent's own source.
+
+
