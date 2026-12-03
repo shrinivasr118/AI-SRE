@@ -1,10 +1,17 @@
 # eval/split.py
-import hashlib, math
+import hashlib
+import math
+
 
 def _rank(seed: str, sid: str) -> str:
     return hashlib.sha256(f"{seed}:{sid}".encode()).hexdigest()
 
-def assign(scenarios: dict[str, str], seed: str = "aisre-v1", test_frac: float = 0.4) -> dict[str, str]:
+
+def assign(
+    scenarios: dict[str, str],
+    seed: str = "aisre-v1",
+    test_frac: float = 0.4,
+) -> dict[str, str]:
     """scenarios: {scenario_id: category} -> {scenario_id: 'dev'|'test'}"""
     by_cat: dict[str, list[str]] = {}
     for sid, cat in scenarios.items():

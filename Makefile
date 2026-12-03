@@ -1,7 +1,27 @@
-.PHONY: test eval-test
+.PHONY: setup lint fmt type test check up down eval-test
+
+setup:
+	uv sync && uv run pre-commit install
+
+lint:
+	uv run ruff check .
+
+fmt:
+	uv run ruff format .
+
+type:
+	uv run mypy contracts eval
 
 test:
-	pytest -q
+	uv run pytest -q
+
+check: lint type test
+
+up:
+	docker compose -f infra/compose.observability.yml up -d
+
+down:
+	docker compose -f infra/compose.observability.yml down
 
 eval-test:
 	@if git ls-files --error-unmatch results/test_run.lock >/dev/null 2>&1; then \
