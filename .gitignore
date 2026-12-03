@@ -21,3 +21,6 @@ build/
 # Experiment data and local volumes
 results/raw/
 shoplab-data/
+
+# Separate target-system git repository (ADR-0002)
+shoplab/
