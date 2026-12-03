@@ -1,0 +1,83 @@
+{
+  "additionalProperties": false,
+  "description": "Tamper-evident append-only audit log entry chained via prev_hash.",
+  "properties": {
+    "ts": {
+      "format": "date-time",
+      "title": "Ts",
+      "type": "string"
+    },
+    "actor": {
+      "enum": [
+        "watcher",
+        "investigator",
+        "policy_engine",
+        "executor",
+        "human"
+      ],
+      "title": "Actor",
+      "type": "string"
+    },
+    "action": {
+      "minLength": 1,
+      "title": "Action",
+      "type": "string"
+    },
+    "incident_id": {
+      "pattern": "^inc-[a-z0-9-]+$",
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "inputs_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Inputs Hash",
+      "type": "string"
+    },
+    "result": {
+      "enum": [
+        "ok",
+        "rejected",
+        "undone",
+        "failed",
+        "dry_run"
+      ],
+      "title": "Result",
+      "type": "string"
+    },
+    "prev_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prev Hash",
+      "type": "string"
+    },
+    "record_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Record Hash",
+      "type": "string"
+    },
+    "detail": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Detail"
+    }
+  },
+  "required": [
+    "ts",
+    "actor",
+    "action",
+    "incident_id",
+    "inputs_hash",
+    "result",
+    "prev_hash",
+    "record_hash"
+  ],
+  "title": "AuditRecord",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
