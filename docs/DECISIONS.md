@@ -83,3 +83,26 @@ Forbidden: "production-ready", any number not produced by our own runs, any nove
 - Reason: the agent's git log/diff tools and verified rollback must operate on the *target system's* history, not on the agent's own source.
 
 
+## ADR-0003: Observability stack, ShopLab distribution, fault semantics, local model (2026-12-04) - FROZEN
+
+Supersedes nothing. ADR-0001 and ADR-0002 stand unchanged.
+
+### Decisions
+1. **Single observability stack.** `infra/compose.observability.yml` owns the OTel Collector, Jaeger and Prometheus. ShopLab's compose contains only application services, Postgres and Redis, and joins the external Docker network `aisre-obs`. ShopLab never ships its own collector, Jaeger or Prometheus.
+2. **SLO metrics come from spans, not app code.** The collector's spanmetrics connector derives p95 latency and error rate. Services contain no metrics instrumentation. The earlier hello-service app metrics are removed.
+3. **Fault semantics (applies to watcher, investigator tools and scenarios).**
+   - A fault signal is a 5xx on a SERVER span, or a latency SLO breach on SERVER spans.
+   - 4xx responses never count toward error burn rate.
+   - The error flag on CLIENT spans is not fault evidence. Hop nomination uses server-span status and critical-path timing only.
+   - Baseline load uses valid ids only, so every error in a trace is an injected or real fault.
+   - Enforced by `test_404_is_not_a_server_error` in `tests/test_shoplab_smoke.py`.
+4. **ShopLab distribution.** `shoplab/` stays a separate git repository with its own GitHub remote. It is not a submodule (the executor commits inside it and a submodule pointer would always be dirty). The AI-SRE repo provides `make bootstrap`, which clones ShopLab into `shoplab/`.
+5. **Local model.** Both team members use the same model: Qwen3-4B at 4-bit via Ollama. Larger models are used only for batch evaluation runs on the intermittent A100 sessions. No arm may be designed around a model the other team member cannot run for development. Qwen thinking mode must be explicitly handled (on/off) in the LLM client, since thinking tokens break strict JSON parsing.
+6. **Gate before arm design.** The 4B model's pass rate on the investigator schema (valid JSON, valid evidence IDs) is measured on 20 prompts before the A1/A2 arms are designed. The result goes in `docs/LLM_TOOLCALL_BASELINE.md`.(need to be done)
+
+### Naming
+`docs/DECISIONS.md`, `contracts/deploy_events.schema.json` and `contracts/incident.schema.json` are the canonical filenames. References elsewhere use these.
+
+### Open decisions (close by end of week 1)
+- Which models SREGym can use for its agent and its LLM judge, and whether a local Ollama endpoint can serve the judge (answered by the SREGym spike).
+- Whether the 4B pass rate is high enough to support A1/A2, or whether those arms run on the larger model only.
