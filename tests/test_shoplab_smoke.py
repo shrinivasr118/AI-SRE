@@ -3,6 +3,8 @@ import time
 import httpx
 import pytest
 
+pytestmark = pytest.mark.smoke
+
 GATEWAY = "http://localhost:8080"
 JAEGER = "http://localhost:16686"
 PROM = "http://localhost:9090"
@@ -47,9 +49,7 @@ def test_one_trace_spans_three_services():
             params={"service": "gateway", "limit": 50, "lookback": "1h"},
             timeout=10,
         ).json()["data"]
-        return any(
-            EXPECTED <= {p["serviceName"] for p in t["processes"].values()} for t in data
-        )
+        return any(EXPECTED <= {p["serviceName"] for p in t["processes"].values()} for t in data)
 
     _wait(check)
 
@@ -62,22 +62,32 @@ def test_p95_per_service_in_prometheus():
     )
 
     def check():
-        res = httpx.get(f"{PROM}/api/v1/query", params={"query": q}, timeout=10).json()["data"]["result"]
+        res = httpx.get(
+            f"{PROM}/api/v1/query",
+            params={"query": q},
+            timeout=10,
+        ).json()["data"]["result"]
         return EXPECTED <= {r["metric"]["service_name"] for r in res}
 
     _wait(check, timeout=90)
+
+
 def test_404_is_not_a_server_error():
     for _ in range(40):
         assert httpx.get(f"{GATEWAY}/api/orders/99999", timeout=10).status_code == 404
     time.sleep(15)  # at least two scrapes
     base = 'sum(increase(traces_span_metrics_calls_total{span_kind="SPAN_KIND_SERVER"}[1m]))'
     err = (
-        'sum(increase(traces_span_metrics_calls_total'
+        "sum(increase(traces_span_metrics_calls_total"
         '{span_kind="SPAN_KIND_SERVER",status_code="STATUS_CODE_ERROR"}[30s]))'
     )
 
     def q(expr):
-        return httpx.get(f"{PROM}/api/v1/query", params={"query": expr}, timeout=10).json()["data"]["result"]
+        return httpx.get(
+            f"{PROM}/api/v1/query",
+            params={"query": expr},
+            timeout=10,
+        ).json()["data"]["result"]
 
     assert q(base), "no server-span calls found: metric name probably differs, fix the query first"
     res = q(err)

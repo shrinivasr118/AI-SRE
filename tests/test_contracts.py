@@ -142,7 +142,7 @@ def test_incident_slo_breach_valid_and_invalid() -> None:
         ),
     )
     assert isinstance(breach, Incident)
-    validate_json_schema(breach.model_dump(mode="json"), "incident.chema.json")
+    validate_json_schema(breach.model_dump(mode="json"), "incident.schema.json")
 
     with pytest.raises(ValidationError):
         SLOBreach(

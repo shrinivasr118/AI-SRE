@@ -1,4 +1,4 @@
-.PHONY: setup lint fmt type test check up down eval-test
+.PHONY: setup lint fmt type test smoke check up down eval-test
 
 setup:
 	uv sync && uv run pre-commit install
@@ -13,7 +13,10 @@ type:
 	uv run mypy contracts eval
 
 test:
-	uv run pytest -q
+	uv run pytest -q -m "not smoke"
+
+smoke:
+	uv run pytest -v -m smoke
 
 check: lint type test
 
