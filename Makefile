@@ -1,3 +1,4 @@
+SHOPLAB_REPO ?= https://github.com/shrinivasr118/shoplab.git
 .PHONY: setup lint fmt type test smoke check up down eval-test
 
 setup:
@@ -35,3 +36,14 @@ eval-test:
 	@echo "Running locked test-split evaluation..."
 	@date -u +"%Y-%m-%dT%H:%M:%SZ" > results/test_run.lock
 	@echo "Wrote results/test_run.lock (commit this file after a valid test-split run)."
+
+.PHONY: bootstrap
+bootstrap:
+	@if [ -d shoplab/.git ]; then \
+		echo "shoplab/ already exists; skipping clone."; \
+	elif [ -e shoplab ]; then \
+		echo "ERROR: shoplab exists but is not a git repo." >&2; \
+		exit 1; \
+	else \
+		git clone "$(SHOPLAB_REPO)" shoplab; \
+	fi
