@@ -1,0 +1,97 @@
+{
+  "environment": {
+    "wsl_distro": "Ubuntu-24.04",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "cpus": 20,
+    "wsl_ram_total_mib": 15704,
+    "wsl_swap_mib": 4096,
+    "python": "3.12.3",
+    "docker": "29.10.2",
+    "uv": "0.14.0",
+    "kubectl": "client installed in ~/.local/bin",
+    "helm": "v4.0.0+g99cd196",
+    "kind": "v0.27.0",
+    "ollama_windows": "0.40.21 (OLLAMA_HOST=0.0.0.0:11434)"
+  },
+  "sregym_commit": "fc8e693970fd8ee8a564e249f2fa195489bc54b0",
+  "license": "MIT License",
+  "cluster_up": false,
+  "peak_ram_mib": 2425,
+  "runs": [
+    {
+      "problem": "namespace_memory_limit",
+      "wall_s": 0.0,
+      "completed": false,
+      "graded": false,
+      "judge_model": "openai/qwen3:4b-q4_K_M",
+      "notes": "Blocked at --check-setup: kind/setup_kind_cluster.sh timed out after 900s waiting for Calico (4/4 nodes Ready, calico-node pods came up at ~14m, calico-kube-controllers still ContainerCreating); Windows Firewall blocked WSL2 -> 172.19.176.1:11434 for Judge, and WSL2 Docker Engine host.docker.internal resolved to 172.17.0.1 (Connection refused) instead of Windows Ollama."
+    }
+  ],
+  "lite_problems_on_kind": [
+    "cronjob_sidecar_blocks_completion_hotel_reservation",
+    "edge_request_filter_cpu_saturation",
+    "network_policy_block",
+    "env_variable_shadowing_astronomy_shop",
+    "mutating_webhook_resource_limits_social_network",
+    "finalizer_deadlock_controller_hotel_reservation",
+    "kafka_poison_pill_hol_block",
+    "internal_traffic_policy_local_astronomy_shop",
+    "service_dns_resolution_failure_social_network",
+    "service_wrong_pod_selection_hotel_reservation",
+    "namespace_memory_limit",
+    "valkey_auth_disruption",
+    "secret_rotation_stale_env_credentials_astronomy_shop",
+    "unschedulable_incorrect_port_assignment",
+    "duplicate_pvc_mounts_social_network",
+    "rolling_update_misconfigured_social_network",
+    "search_rate_retry_collapse_hotel_reservation"
+  ],
+  "agent_interface": {
+    "registration": "Entry in agents.yaml (name, kickoff_command, kickoff_workdir, kickoff_env, install_script, container_isolation) + driver under clients/<agent>/",
+    "launch_mode": "Docker container by default (container_isolation=true) with filtered Calico network; host process if container_isolation=false",
+    "tools_exposed": [
+      "/kubectl (MCP server with filtering proxy + rollback_tool)",
+      "/jaeger (MCP server)",
+      "/loki (MCP server)",
+      "/prometheus (MCP server)",
+      "/submit (MCP server)"
+    ]
+  },
+  "git_or_deploy_events_exposed": {
+    "exposed": false,
+    "detail": "mcp_server/sregym_mcp_server.py exposes only /kubectl, /jaeger, /loki, /prometheus, and /submit. No git log, git diff, or deploy_event tools exist (rollback_tool.py only diffs Kubernetes YAML states)."
+  },
+  "problems_mappable_to_change_events": [
+    "env_variable_shadowing_astronomy_shop",
+    "mutating_webhook_resource_limits_social_network",
+    "namespace_memory_limit",
+    "secret_rotation_stale_env_credentials_astronomy_shop",
+    "unschedulable_incorrect_port_assignment",
+    "duplicate_pvc_mounts_social_network",
+    "rolling_update_misconfigured_social_network",
+    "service_wrong_pod_selection_hotel_reservation",
+    "network_policy_block",
+    "internal_traffic_policy_local_astronomy_shop"
+  ],
+  "local_model_works_for_agent": false,
+  "local_model_works_for_judge": false,
+  "paid_api_required": false,
+  "adapter_effort_days_estimate": 2.5,
+  "go_no_go": "NO-GO",
+  "fallback_checked": {
+    "checked": true,
+    "repo": "microsoft/AIOpsLab",
+    "commit": "576c3f080c7ae2459a972afd4a2f8d5f01828430",
+    "findings": {
+      "Q1_cluster": "Uses kind (kind/kind-config-x86.yaml, kind/kind-config-arm.yaml).",
+      "Q3_agent_interface": "In-process Python agent registered in clients/registry.py; receives aiopslab/observer/ (log_api.py, metric_api.py, trace_api.py) + orchestrator actions (kubectl, exec_shell).",
+      "Q4_git_or_deploy": "Not exposed; aiopslab/orchestrator/actions/base.py:222-275 has GitHub commit fetching commented out.",
+      "Q5_local_models": "Agent supports local OpenAI-compatible endpoints (clients/vllm.py, clients/qwen.py, clients/generic_openai.py), but qualitative LLMJudge (aiopslab/orchestrator/evaluators/qualitative.py:66-77) hardcodes OpenAI(api_key=os.getenv('OPENAI_KEY'))."
+    }
+  },
+  "problems": [
+    "kind/setup_kind_cluster.sh timed out after 900s waiting for Calico readiness (calico/node image pull across 4 nodes took ~8m49s).",
+    "In WSL2 Ubuntu-24.04 with native Docker Engine, host.docker.internal resolved to 172.17.0.1 (Connection refused) rather than Windows Ollama, and WSL2 -> Windows 172.19.176.1:11434 timed out due to Windows Firewall.",
+    "Because --check-setup failed on Judge connectivity and no problem could run end-to-end against Windows Ollama without bypassing firewall boundaries, SREGym is NO-GO under the literal rule."
+  ]
+}

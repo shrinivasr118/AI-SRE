@@ -1,0 +1,5 @@
+﻿NAME                 CPU %     MEM USAGE / LIMIT     MEM %
+kind-worker3         2.94%     485.4MiB / 15.34GiB   3.09%
+kind-control-plane   10.99%    780.6MiB / 15.34GiB   4.97%
+kind-worker2         7.48%     328.9MiB / 15.34GiB   2.09%
+kind-worker          1.26%     325.2MiB / 15.34GiB   2.07%
