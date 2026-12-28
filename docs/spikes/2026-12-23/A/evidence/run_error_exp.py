@@ -1,4 +1,5 @@
 import json
+import shutil
 import subprocess
 import sys
 import threading
@@ -6,6 +7,8 @@ import time
 from pathlib import Path
 
 import httpx
+
+GIT = shutil.which("git") or "git"
 
 GATEWAY = "http://localhost:8080"
 PROM = "http://localhost:9090"
@@ -31,13 +34,19 @@ def query_prom_error_ratio(client: httpx.Client, window: str) -> float | None:
         f'sum(rate(traces_span_metrics_calls_total'
         f'{{service_name="orders",span_kind="SPAN_KIND_SERVER",status_code="STATUS_CODE_ERROR"}}[{window}]))'
     )
-    r_tot = client.get(f"{PROM}/api/v1/query", params={"query": tot_q}, timeout=5.0).json()["data"]["result"]
+    r_tot = (
+        client.get(f"{PROM}/api/v1/query", params={"query": tot_q}, timeout=5.0)
+        .json()["data"]["result"]
+    )
     if not r_tot:
         return None
     tot = float(r_tot[0]["value"][1])
     if tot <= 0:
         return None
-    r_err = client.get(f"{PROM}/api/v1/query", params={"query": err_q}, timeout=5.0).json()["data"]["result"]
+    r_err = (
+        client.get(f"{PROM}/api/v1/query", params={"query": err_q}, timeout=5.0)
+        .json()["data"]["result"]
+    )
     err = float(r_err[0]["value"][1]) if r_err else 0.0
     return err / tot
 
@@ -79,7 +88,7 @@ class ProbeRunner:
 
 
 def deploy_orders(kind: str) -> float:
-    subprocess.run(
+    subprocess.run(  # noqa: S603
         [
             sys.executable,
             "-m",
@@ -101,7 +110,9 @@ def deploy_orders(kind: str) -> float:
     return time.monotonic()
 
 
-def wait_for_detect(probe: ProbeRunner, t0: float, timeout_s: float = 240.0) -> dict[str, float | None]:
+def wait_for_detect(
+    probe: ProbeRunner, t0: float, timeout_s: float = 240.0
+) -> dict[str, float | None]:
     crossed: dict[str, float | None] = {"probe": None, "prom_err_1m": None, "prom_err_30s": None}
     with httpx.Client(timeout=5.0) as client:
         while time.monotonic() - t0 < timeout_s:
@@ -117,7 +128,7 @@ def wait_for_detect(probe: ProbeRunner, t0: float, timeout_s: float = 240.0) -> 
                         ratio = query_prom_error_ratio(client, win)
                         if ratio is not None and ratio > 0.005:
                             crossed[key] = round(now - t0, 2)
-                    except Exception:
+                    except Exception:  # noqa: S110
                         pass
             if all(v is not None for v in crossed.values()):
                 break
@@ -125,7 +136,9 @@ def wait_for_detect(probe: ProbeRunner, t0: float, timeout_s: float = 240.0) -> 
     return crossed
 
 
-def wait_for_recover(probe: ProbeRunner, t0: float, timeout_s: float = 240.0) -> dict[str, float | None]:
+def wait_for_recover(
+    probe: ProbeRunner, t0: float, timeout_s: float = 240.0
+) -> dict[str, float | None]:
     crossed: dict[str, float | None] = {
         "probe_first_200": None,
         "probe_10_clean": None,
@@ -153,7 +166,7 @@ def wait_for_recover(probe: ProbeRunner, t0: float, timeout_s: float = 240.0) ->
                         ratio = query_prom_error_ratio(client, win)
                         if ratio is not None and ratio == 0.0:
                             crossed[key] = round(now - t0, 2)
-                    except Exception:
+                    except Exception:  # noqa: S110
                         pass
             if all(v is not None for v in crossed.values()):
                 break
@@ -192,11 +205,25 @@ def main() -> None:
             print(f"\n=== Error Trial {k}/3: Injecting 1-in-10 5xx ===")
             orig = ORDERS_MAIN.read_text(encoding="utf-8")
             target = "async def get_order(order_id: int):\n"
-            assert target in orig
+            if target not in orig:
+                raise RuntimeError(f"Expected target not found in {ORDERS_MAIN}")
             patched = COUNTER_DECL + orig.replace(target, target + ERROR_SNIPPET, 1)
             ORDERS_MAIN.write_text(patched, encoding="utf-8")
-            subprocess.run(["git", "-C", str(SHOPLAB), "add", "services/orders/main.py"], check=True)
-            subprocess.run(["git", "-C", str(SHOPLAB), "commit", "-m", f"spike-A: inject 1-in-10 5xx (trial {k})"], check=True)
+            subprocess.run(  # noqa: S603
+                [GIT, "-C", str(SHOPLAB), "add", "services/orders/main.py"],
+                check=True,
+            )
+            subprocess.run(  # noqa: S603
+                [
+                    GIT,
+                    "-C",
+                    str(SHOPLAB),
+                    "commit",
+                    "-m",
+                    f"spike-A: inject 1-in-10 5xx (trial {k})",
+                ],
+                check=True,
+            )
 
             t0_deploy = deploy_orders("code")
             detect = wait_for_detect(probe, t0_deploy, timeout_s=240.0)
@@ -205,7 +232,10 @@ def main() -> None:
             time.sleep(10.0)
 
             print(f"=== Error Trial {k}/3: Reverting 5xx ===")
-            subprocess.run(["git", "-C", str(SHOPLAB), "revert", "--no-edit", "HEAD"], check=True)
+            subprocess.run(  # noqa: S603
+                [GIT, "-C", str(SHOPLAB), "revert", "--no-edit", "HEAD"],
+                check=True,
+            )
             t0_revert = deploy_orders("rollback")
             recover = wait_for_recover(probe, t0_revert, timeout_s=240.0)
             print(f"Trial {k} recover: {recover}")

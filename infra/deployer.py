@@ -9,9 +9,9 @@ import shutil
 import subprocess
 import tempfile
 import uuid
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Callable
 
 from contracts.models import DeployEvent
 
@@ -26,7 +26,7 @@ def _default_runner(
     cwd: Path | None = None,
     env: dict[str, str] | None = None,
 ) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
+    return subprocess.run(  # noqa: S603
         cmd,
         cwd=str(cwd) if cwd else None,
         env=env,
@@ -74,7 +74,7 @@ def deploy_service(
     ledger_path: Path | None = None,
     runner: Callable[..., subprocess.CompletedProcess[str]] = _default_runner,
 ) -> DeployEvent:
-    """Build and start a single service from `commit` in a temporary worktree and log DeployEvent."""
+    """Build and start one service from `commit` in a temporary worktree and log DeployEvent."""
     if service not in VALID_SERVICES:
         raise ValueError(f"Unknown service {service!r}; expected one of {VALID_SERVICES}")
     if kind not in VALID_KINDS:
@@ -90,7 +90,10 @@ def deploy_service(
         else:
             top = runner(["git", "rev-parse", "--show-toplevel"]).stdout.strip()
             repo_root = Path(top)
-    if compose_relpath == "shoplab/docker-compose.yml" and (repo_root / "docker-compose.yml").exists():
+    if (
+        compose_relpath == "shoplab/docker-compose.yml"
+        and (repo_root / "docker-compose.yml").exists()
+    ):
         compose_relpath = "docker-compose.yml"
     if ledger_path is None:
         ledger_path = project_root / "results" / "deploy_events.jsonl"

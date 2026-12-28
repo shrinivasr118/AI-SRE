@@ -14,7 +14,7 @@ out_dir = Path("docs/spikes/2026-12-23/A/evidence")
 ledger = out_dir / "deploy_ledger.jsonl"
 
 print("Running deployer for orders at HEAD...")
-proc = subprocess.run(
+proc = subprocess.run(  # noqa: S603
     [
         sys.executable,
         "-m",
@@ -45,7 +45,7 @@ with httpx.Client(timeout=5.0) as client:
     for i in range(1, 121):
         try:
             client.get(f"{GATEWAY}/api/orders/{(i % 100) + 1}")
-        except Exception:
+        except Exception:  # noqa: S110
             pass
 
         elapsed = time.monotonic() - t0
@@ -63,16 +63,22 @@ with httpx.Client(timeout=5.0) as client:
                                 if tag.get("key") == "service.version" and tag.get("value") == sha:
                                     jaeger_delay = elapsed
                                     break
-            except Exception:
+            except Exception:  # noqa: S110
                 pass
 
         if prom_delay is None:
             try:
-                q = f'traces_span_metrics_calls_total{{service_name="orders",service_version="{sha}"}}'
-                res = client.get(f"{PROM}/api/v1/query", params={"query": q}).json()["data"]["result"]
+                q = (
+                    "traces_span_metrics_calls_total"
+                    f'{{service_name="orders",service_version="{sha}"}}'
+                )
+                res = (
+                    client.get(f"{PROM}/api/v1/query", params={"query": q})
+                    .json()["data"]["result"]
+                )
                 if res:
                     prom_delay = elapsed
-            except Exception:
+            except Exception:  # noqa: S110
                 pass
 
         if jaeger_delay is not None and prom_delay is not None:

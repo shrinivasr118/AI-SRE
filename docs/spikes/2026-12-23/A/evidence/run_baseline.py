@@ -66,10 +66,13 @@ prom_p95_1m = prom_query(
     '(rate(traces_span_metrics_duration_milliseconds_bucket{span_kind="SPAN_KIND_SERVER"}[1m])))'
 )
 prom_calls_5m = prom_query(
-    'sum by (service_name) (increase(traces_span_metrics_calls_total{span_kind="SPAN_KIND_SERVER"}[5m]))'
+    "sum by (service_name) ("
+    'increase(traces_span_metrics_calls_total{span_kind="SPAN_KIND_SERVER"}[5m]))'
 )
 prom_err_5m = prom_query(
-    'sum by (service_name) (increase(traces_span_metrics_calls_total{span_kind="SPAN_KIND_SERVER",status_code="STATUS_CODE_ERROR"}[5m]))'
+    "sum by (service_name) ("
+    "increase(traces_span_metrics_calls_total{"
+    'span_kind="SPAN_KIND_SERVER",status_code="STATUS_CODE_ERROR"}[5m]))'
 )
 
 def parse_prom_by_service(res):
@@ -117,10 +120,11 @@ for svc in ("gateway", "orders", "inventory"):
             if tags.get("span.kind") != "server":
                 continue
             jaeger_durations[svc].append(sp["duration"] / 1000.0)  # us -> ms
+            http_code = tags.get("http.status_code")
             is_err = (
                 tags.get("error") is True
                 or tags.get("otel.status_code") == "ERROR"
-                or (isinstance(tags.get("http.status_code"), int) and tags["http.status_code"] >= 500)
+                or (isinstance(http_code, int) and http_code >= 500)
             )
             if is_err:
                 jaeger_errors[svc].append({"spanID": span_id, "tags": tags})

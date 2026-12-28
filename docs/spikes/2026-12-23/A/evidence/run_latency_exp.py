@@ -1,5 +1,6 @@
 import json
 import math
+import shutil
 import subprocess
 import sys
 import threading
@@ -7,6 +8,8 @@ import time
 from pathlib import Path
 
 import httpx
+
+GIT = shutil.which("git") or "git"
 
 GATEWAY = "http://localhost:8080"
 JAEGER = "http://localhost:16686"
@@ -113,7 +116,7 @@ class ProbeRunner:
 
 
 def deploy_orders(kind: str) -> float:
-    subprocess.run(
+    subprocess.run(  # noqa: S603
         [
             sys.executable,
             "-m",
@@ -168,7 +171,7 @@ def wait_for_condition(
                     if tp is not None:
                         if (mode == "detect" and tp > 1000.0) or (mode == "recover" and tp < 200.0):
                             crossed["trace_p95"] = round(now - t0, 2)
-                except Exception:
+                except Exception:  # noqa: S110
                     pass
 
             # Check Prom p95 1m and 30s
@@ -176,10 +179,12 @@ def wait_for_condition(
                 if crossed[key] is None:
                     try:
                         pp = query_prom_p95(client, win)
-                        if pp is not None:
-                            if (mode == "detect" and pp > 1000.0) or (mode == "recover" and pp < 200.0):
-                                crossed[key] = round(now - t0, 2)
-                    except Exception:
+                        if pp is not None and (
+                            (mode == "detect" and pp > 1000.0)
+                            or (mode == "recover" and pp < 200.0)
+                        ):
+                            crossed[key] = round(now - t0, 2)
+                    except Exception:  # noqa: S110
                         pass
 
             if all(v is not None for v in crossed.values()):
@@ -200,11 +205,25 @@ def run_trials(trials: int = 3, out_name: str = "latency_exp.json") -> None:
             print(f"\n=== Trial {k}/{trials}: Injecting 1.5s sleep ===")
             orig = ORDERS_MAIN.read_text(encoding="utf-8")
             target = "async def get_order(order_id: int):\n"
-            assert target in orig
+            if target not in orig:
+                raise RuntimeError(f"Expected target not found in {ORDERS_MAIN}")
             patched = orig.replace(target, target + SLEEP_SNIPPET, 1)
             ORDERS_MAIN.write_text(patched, encoding="utf-8")
-            subprocess.run(["git", "-C", str(SHOPLAB), "add", "services/orders/main.py"], check=True)
-            subprocess.run(["git", "-C", str(SHOPLAB), "commit", "-m", f"spike-A: inject 1.5s sleep (trial {k})"], check=True)
+            subprocess.run(  # noqa: S603
+                [GIT, "-C", str(SHOPLAB), "add", "services/orders/main.py"],
+                check=True,
+            )
+            subprocess.run(  # noqa: S603
+                [
+                    GIT,
+                    "-C",
+                    str(SHOPLAB),
+                    "commit",
+                    "-m",
+                    f"spike-A: inject 1.5s sleep (trial {k})",
+                ],
+                check=True,
+            )
 
             t0_deploy = deploy_orders("code")
             print(f"Trial {k} slow deploy returned at t0")
@@ -215,7 +234,10 @@ def run_trials(trials: int = 3, out_name: str = "latency_exp.json") -> None:
             time.sleep(10.0)
 
             print(f"=== Trial {k}/{trials}: Reverting 1.5s sleep ===")
-            subprocess.run(["git", "-C", str(SHOPLAB), "revert", "--no-edit", "HEAD"], check=True)
+            subprocess.run(  # noqa: S603
+                [GIT, "-C", str(SHOPLAB), "revert", "--no-edit", "HEAD"],
+                check=True,
+            )
             t0_revert = deploy_orders("rollback")
             print(f"Trial {k} revert deploy returned at t0")
             recover = wait_for_condition(probe, t0_revert, "recover", timeout_s=240.0)
