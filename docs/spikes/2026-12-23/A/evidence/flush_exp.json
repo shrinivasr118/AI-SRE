@@ -1,0 +1,20 @@
+{
+  "trials": [
+    {
+      "trial": 1,
+      "detect_s": {
+        "probe": 0.34,
+        "trace_p95": 5.9,
+        "prom_p95_1m": 9.06,
+        "prom_p95_30s": 9.06
+      },
+      "recover_s": {
+        "probe": 3.79,
+        "trace_p95": 26.63,
+        "prom_p95_1m": 63.87,
+        "prom_p95_30s": 35.81
+      }
+    }
+  ],
+  "probe_sample_count": 196
+}

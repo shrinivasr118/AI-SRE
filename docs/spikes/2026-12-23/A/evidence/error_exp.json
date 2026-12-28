@@ -1,0 +1,53 @@
+{
+  "trials": [
+    {
+      "trial": 1,
+      "detect_s": {
+        "probe": 3.5,
+        "prom_err_1m": 116.98,
+        "prom_err_30s": 116.98
+      },
+      "recover_s": {
+        "probe_first_200": 3.75,
+        "probe_10_clean": 10.74,
+        "prom_err_1m": 64.55,
+        "prom_err_30s": 64.55
+      }
+    },
+    {
+      "trial": 2,
+      "detect_s": {
+        "probe": 0.22,
+        "prom_err_1m": 54.46,
+        "prom_err_30s": 54.46
+      },
+      "recover_s": {
+        "probe_first_200": 1.36,
+        "probe_10_clean": 10.37,
+        "prom_err_1m": 122.03,
+        "prom_err_30s": 122.03
+      }
+    },
+    {
+      "trial": 3,
+      "detect_s": {
+        "probe": 3.6,
+        "prom_err_1m": 63.33,
+        "prom_err_30s": 63.33
+      },
+      "recover_s": {
+        "probe_first_200": 0.42,
+        "probe_10_clean": 9.43,
+        "prom_err_1m": 67.35,
+        "prom_err_30s": 67.35
+      }
+    }
+  ],
+  "four_oh_four_check": {
+    "requests_sent": 30,
+    "all_404": true,
+    "prom_server_error_ratio_30s": null,
+    "prom_server_error_ratio_1m": 0.0,
+    "four_oh_four_counted_as_error": false
+  }
+}

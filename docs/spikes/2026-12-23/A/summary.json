@@ -1,0 +1,105 @@
+{
+  "environment": {
+    "os": "Microsoft Windows 11 Home 10.0.26300 (Build 26300)",
+    "wsl_version": "NOT MEASURED (wsl --version hung in shell)",
+    "docker_version": "29.10.1 (build c48360f)",
+    "docker_compose_version": "v5.8.1",
+    "docker_cpus": 20,
+    "docker_mem_bytes": 16467537920,
+    "disk_free_bytes": {
+      "E": 56674455552,
+      "C": 31485485056
+    },
+    "gpu_nvidia_smi": "NOT MEASURED (NVIDIA-SMI has failed because you do not have sufficient permissions. Please try running as an administrator.)",
+    "ollama_version": "0.40.21",
+    "ollama_models": ["qwen3:0.6b", "qwen3:4b-q4_K_M"]
+  },
+  "object_format_per_repo": {
+    "AI-SRE": {
+      "path": "E:/AI-SRE",
+      "object_format": "sha256",
+      "initial_head": "323278ae3c5eab0aeca3d60ba9eaca11e6c2f08daac67c86aa5263c5aaeff733"
+    },
+    "shoplab": {
+      "path": "E:/AI-SRE/shoplab",
+      "object_format": "sha1 (initialized during spike; .git was absent initially)",
+      "initial_head": "7879a9bdd0668c73a172b0df3898e7bdbd7ec2b6"
+    }
+  },
+  "deployer_status": "implemented",
+  "version_label_delay_s": {
+    "jaeger_service_version": 6.47,
+    "prometheus_service_version": null,
+    "note": "Prometheus spanmetrics series lacked service_version label because shoplab/otel-collector.yaml does not configure service.version in spanmetrics.dimensions"
+  },
+  "baseline_error_rate_per_service": {
+    "prometheus": {
+      "gateway": 0.0,
+      "orders": 0.0,
+      "inventory": 0.0
+    },
+    "jaeger": {
+      "gateway": 0.0,
+      "orders": 0.0,
+      "inventory": 0.0
+    }
+  },
+  "latency_detect_s": {
+    "probe": {"min": 0.9, "median": 1.28, "max": 3.4, "n": 3},
+    "trace_p95": {"min": 5.88, "median": 5.95, "max": 10.78, "n": 3},
+    "prom_p95_1m": {"min": 40.16, "median": 57.37, "max": 58.43, "n": 3},
+    "prom_p95_30s": {"min": 40.16, "median": 57.37, "max": 58.43, "n": 3}
+  },
+  "latency_recover_s": {
+    "probe": {"min": 0.38, "median": 0.45, "max": 0.63, "n": 3},
+    "trace_p95": {"min": 25.95, "median": 26.16, "max": 26.39, "n": 3},
+    "prom_p95_1m": {"min": 59.33, "median": 64.59, "max": 69.85, "n": 3},
+    "prom_p95_30s": {"min": 60.33, "median": 65.59, "max": 71.86, "n": 3}
+  },
+  "error_detect_s": {
+    "probe": {"min": 0.22, "median": 3.5, "max": 3.6, "n": 3},
+    "prom_err_1m": {"min": 54.46, "median": 63.33, "max": 116.98, "n": 3},
+    "prom_err_30s": {"min": 54.46, "median": 63.33, "max": 116.98, "n": 3}
+  },
+  "error_recover_s": {
+    "probe_first_200": {"min": 0.42, "median": 1.36, "max": 3.75, "n": 3},
+    "probe_10_clean": {"min": 9.43, "median": 10.37, "max": 10.74, "n": 3},
+    "prom_err_1m": {"min": 64.55, "median": 67.35, "max": 122.03, "n": 3},
+    "prom_err_30s": {"min": 64.55, "median": 67.35, "max": 122.03, "n": 3}
+  },
+  "four_oh_four_counted_as_error": false,
+  "flush_default_documented": {
+    "setting": "metrics_flush_interval",
+    "default": "60s",
+    "quote": "`metrics_flush_interval` (default: `60s`): Defines the flush interval of the generated metrics.",
+    "url": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/v0.116.0/connector/spanmetricsconnector/README.md",
+    "version": "v0.116.0"
+  },
+  "flush_experiment": {
+    "metrics_flush_interval": "5s",
+    "n": 1,
+    "detect_s": {
+      "probe": 0.34,
+      "trace_p95": 5.9,
+      "prom_p95_1m": 9.06,
+      "prom_p95_30s": 9.06
+    },
+    "recover_s": {
+      "probe": 3.79,
+      "trace_p95": 26.63,
+      "prom_p95_1m": 63.87,
+      "prom_p95_30s": 35.81
+    }
+  },
+  "workable_verification_window_s": {
+    "recommended_window_s": 45,
+    "justification": "With default 60s spanmetrics flush, Prometheus p95 and error-ratio recovery take 60.33-122.03s, exceeding a 30-60s verification window. Direct probes recover in <11s (0.38-0.63s latency, 9.43-10.74s for 10 clean 200s) and Jaeger 30s trace p95 recovers in 25.95-26.39s. With metrics_flush_interval=5s, Prometheus 30s p95 also recovers in 35.81s. Therefore, a 45s window works using probes + Jaeger 30s traces (and Prometheus 30s if flush is lowered to 5s)."
+  },
+  "problems": [
+    "shoplab/.git was absent initially; initialized a separate git repo in shoplab/ on main and branched spike/A-2026-12-23 to unblock deployer and git revert experiments.",
+    "Neither infra/compose.observability.yml nor shoplab/docker-compose.yml was running initially; started shoplab/docker-compose.yml (which includes its own otel-collector, jaeger, and prometheus; infra/otel-collector.yaml lacks spanmetrics and conflicts on ports 16686/9090).",
+    "Prometheus spanmetrics series lack service_version label because shoplab/otel-collector.yaml does not configure service.version in spanmetrics.dimensions.",
+    "nvidia-smi failed due to insufficient permissions; wsl --version hung in shell.",
+    "httpx was missing from .venv for tests/test_shoplab_smoke.py; installed httpx into .venv via uv pip install httpx."
+  ]
+}

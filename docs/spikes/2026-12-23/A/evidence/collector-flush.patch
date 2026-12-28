@@ -1,0 +1,12 @@
+﻿diff --git a/otel-collector.yaml b/otel-collector.yaml
+index 58ab46f..ffaf2fc 100644
+--- a/otel-collector.yaml
++++ b/otel-collector.yaml
+@@ -9,6 +9,7 @@ processors:
+ 
+ connectors:
+   spanmetrics:
++    metrics_flush_interval: 5s
+     histogram:
+       explicit:
+         buckets: [5ms, 10ms, 25ms, 50ms, 100ms, 250ms, 500ms, 1s, 2500ms, 5s]
