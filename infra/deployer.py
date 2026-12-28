@@ -82,11 +82,18 @@ def deploy_service(
     if actor not in VALID_ACTORS:
         raise ValueError(f"Unknown actor {actor!r}; expected one of {VALID_ACTORS}")
 
+    project_root = Path(__file__).resolve().parent.parent
     if repo_root is None:
-        top = runner(["git", "rev-parse", "--show-toplevel"]).stdout.strip()
-        repo_root = Path(top)
+        shoplab_dir = project_root / "shoplab"
+        if (shoplab_dir / ".git").exists():
+            repo_root = shoplab_dir
+        else:
+            top = runner(["git", "rev-parse", "--show-toplevel"]).stdout.strip()
+            repo_root = Path(top)
+    if compose_relpath == "shoplab/docker-compose.yml" and (repo_root / "docker-compose.yml").exists():
+        compose_relpath = "docker-compose.yml"
     if ledger_path is None:
-        ledger_path = repo_root / "results" / "deploy_events.jsonl"
+        ledger_path = project_root / "results" / "deploy_events.jsonl"
 
     short_sha = _git_short_sha(repo_root, commit, runner)
     if previous_sha is None:
