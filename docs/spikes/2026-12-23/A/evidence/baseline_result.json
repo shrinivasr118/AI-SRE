@@ -1,0 +1,57 @@
+{
+  "duration_s": 300,
+  "rps": 5.0,
+  "total_requests": 1500,
+  "status_counts": {
+    "200": 1500
+  },
+  "client_p95_ms": 24.632,
+  "prometheus": {
+    "p95_5m_ms": {
+      "gateway": 23.717,
+      "inventory": 24.221,
+      "orders": 23.651
+    },
+    "p95_1m_ms": {
+      "gateway": 23.828,
+      "inventory": 24.222,
+      "orders": 23.77
+    },
+    "calls_5m": {
+      "gateway": 1354.576,
+      "inventory": 711.864,
+      "orders": 1339.322
+    },
+    "errors_5m": {
+      "gateway": 0.0
+    },
+    "error_rate": {
+      "gateway": 0.0,
+      "inventory": 0.0,
+      "orders": 0.0
+    }
+  },
+  "jaeger": {
+    "gateway": {
+      "server_span_count": 1500,
+      "p95_ms": 21.995,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "sample_errors": []
+    },
+    "orders": {
+      "server_span_count": 1500,
+      "p95_ms": 18.063,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "sample_errors": []
+    },
+    "inventory": {
+      "server_span_count": 800,
+      "p95_ms": 13.389,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "sample_errors": []
+    }
+  }
+}

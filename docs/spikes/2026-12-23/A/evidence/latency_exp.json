@@ -1,0 +1,50 @@
+{
+  "trials": [
+    {
+      "trial": 1,
+      "detect_s": {
+        "probe": 3.4,
+        "trace_p95": 10.78,
+        "prom_p95_1m": 40.16,
+        "prom_p95_30s": 40.16
+      },
+      "recover_s": {
+        "probe": 0.63,
+        "trace_p95": 25.95,
+        "prom_p95_1m": 59.33,
+        "prom_p95_30s": 60.33
+      }
+    },
+    {
+      "trial": 2,
+      "detect_s": {
+        "probe": 0.9,
+        "trace_p95": 5.88,
+        "prom_p95_1m": 57.37,
+        "prom_p95_30s": 57.37
+      },
+      "recover_s": {
+        "probe": 0.38,
+        "trace_p95": 26.16,
+        "prom_p95_1m": 64.59,
+        "prom_p95_30s": 65.59
+      }
+    },
+    {
+      "trial": 3,
+      "detect_s": {
+        "probe": 1.28,
+        "trace_p95": 5.95,
+        "prom_p95_1m": 58.43,
+        "prom_p95_30s": 58.43
+      },
+      "recover_s": {
+        "probe": 0.45,
+        "trace_p95": 26.39,
+        "prom_p95_1m": 69.85,
+        "prom_p95_30s": 71.86
+      }
+    }
+  ],
+  "probe_sample_count": 788
+}

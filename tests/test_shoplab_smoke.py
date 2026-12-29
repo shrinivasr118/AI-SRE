@@ -62,11 +62,10 @@ def test_p95_per_service_in_prometheus():
     )
 
     def check():
-        res = httpx.get(
-            f"{PROM}/api/v1/query",
-            params={"query": q},
-            timeout=10,
-        ).json()["data"]["result"]
+        res = (
+            httpx.get(f"{PROM}/api/v1/query", params={"query": q}, timeout=10)
+            .json()["data"]["result"]
+        )
         return EXPECTED <= {r["metric"]["service_name"] for r in res}
 
     _wait(check, timeout=90)
@@ -83,11 +82,10 @@ def test_404_is_not_a_server_error():
     )
 
     def q(expr):
-        return httpx.get(
-            f"{PROM}/api/v1/query",
-            params={"query": expr},
-            timeout=10,
-        ).json()["data"]["result"]
+        return (
+            httpx.get(f"{PROM}/api/v1/query", params={"query": expr}, timeout=10)
+            .json()["data"]["result"]
+        )
 
     assert q(base), "no server-span calls found: metric name probably differs, fix the query first"
     res = q(err)
