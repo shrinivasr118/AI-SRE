@@ -1,0 +1,108 @@
+{
+  "record": {
+    "config": "4b_nothink_free",
+    "mode": "mode2",
+    "case_id": "case-05-multi-04",
+    "category": "single_commit",
+    "dev_scenario_id": "multi-04",
+    "repeat": 1,
+    "seed": 101,
+    "wall_s": 2.805,
+    "tokens_per_s": 96.61,
+    "steps": 2,
+    "hit_step_limit": false,
+    "valid_tool_calls": 4,
+    "total_tool_calls": 4,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": false,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "responses": [
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:19:11.1678861Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_i30bt8tk",
+            "function": {
+              "index": 0,
+              "name": "get_logs",
+              "arguments": {
+                "service": "payments"
+              }
+            }
+          },
+          {
+            "id": "call_lwiawrt4",
+            "function": {
+              "index": 1,
+              "name": "get_trace_summary",
+              "arguments": {
+                "service": "payments"
+              }
+            }
+          },
+          {
+            "id": "call_3nz3gweh",
+            "function": {
+              "index": 2,
+              "name": "query_prometheus",
+              "arguments": {
+                "query": "sum(rate(p95{job=\"payments\"}[5m])) by (job)"
+              }
+            }
+          },
+          {
+            "id": "call_wrntsa5d",
+            "function": {
+              "index": 3,
+              "name": "git_log",
+              "arguments": {
+                "service": "payments"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1106592300,
+      "load_duration": 2176000,
+      "prompt_eval_count": 606,
+      "prompt_eval_cached_count": 534,
+      "prompt_eval_duration": 26394000,
+      "eval_count": 99,
+      "eval_duration": 1002796000,
+      "_wall_s": 1.107
+    },
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:19:12.8661748Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"incident_id\": \"inc-b05\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"The p95 latency spike in the payments service is likely due to a configuration change applied at 11:45Z.\",\n      \"confidence\": 0.8,\n      \"evidence_ids\": [\"ev-b05-prom\", \"ev-b05-log\", \"ev-b05-trace\"],\n      \"suspected_service\": \"payments\",\n      \"suspected_commit_sha\": \"f11122233344\"\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1697674200,
+      "load_duration": 2845900,
+      "prompt_eval_count": 1400,
+      "prompt_eval_cached_count": 602,
+      "prompt_eval_duration": 188349000,
+      "eval_count": 143,
+      "eval_duration": 1502166000,
+      "_wall_s": 1.698
+    }
+  ]
+}

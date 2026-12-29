@@ -1,0 +1,89 @@
+{
+  "case_id": "case-05-multi-04",
+  "incident_id": "inc-b05",
+  "category": "single_commit",
+  "dev_scenario_id": "multi-04",
+  "incident_description": "payments p95 latency spiked to 1200ms at 11:40Z; a log-level config change was also applied at 11:45Z.",
+  "ground_truth": {
+    "culprit_commit_sha": "e5f6a7b8c905",
+    "culprit_service": "payments",
+    "correct_evidence_ids": [
+      "ev-b05-diff",
+      "ev-b05-dep",
+      "ev-b05-prom"
+    ],
+    "abstain_expected": false
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b05-prom",
+      "incident_id": "inc-b05",
+      "kind": "promql",
+      "source": "payments_duration_p95",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "a0aaeec31538ce7f59d62c7ec6af6df8e2799f4cfaa7fc56b829d90aeea0f715",
+      "summary": "payments p95 rose from 30ms to 1200ms at 11:41Z (before 11:45Z config).",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b05-trace",
+      "incident_id": "inc-b05",
+      "kind": "trace_summary",
+      "source": "jaeger:payments",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "42a20615c6387f7886950600ea0d1d6e9c2670e915710cf13d4f898683069200",
+      "summary": "payments /charge blocks on synchronous sleep/poll loop for 1150ms.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b05-log",
+      "incident_id": "inc-b05",
+      "kind": "log_excerpt",
+      "source": "payments/app.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "b150d2994968b614fcb69b5f9f6f2d047a46c096e684f77314c684fa31ce7393",
+      "summary": "INFO log_level=INFO; charge_poll_iterations=23",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b05-graph",
+      "incident_id": "inc-b05",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "40dcec4d1fefa5fe73af0b81ed35f1cdf61a061ce78b01c74cf29344ebefb0dc",
+      "summary": "gateway -> orders -> payments.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b05-dep",
+      "incident_id": "inc-b05",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "8ba231f63e4c3cd656281e5332fb8d3f426d0236c336a00d06ce2bd7e776d9b0",
+      "summary": "11:40Z payments deployed e5f6a7b8c905 (kind=code); 11:45Z deployed f11122233344 (kind=config, log_level=INFO).",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b05-gitlog",
+      "incident_id": "inc-b05",
+      "kind": "git_log",
+      "source": "shoplab/payments",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "8a819c4ba8cf26c4dba90053b1f2261c2cabeeb4bf6c67ca3293027e9abd8730",
+      "summary": "f11122233344 set log level\ne5f6a7b8c905 update charge handler",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b05-diff",
+      "incident_id": "inc-b05",
+      "kind": "git_diff",
+      "source": "e5f6a7b8c905",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "d3cc086918741a264fbf62f41533bc6cd04136ccbbc2d28c28d12d5f5eb17c53",
+      "summary": "+ while not settled(): time.sleep(0.05)",
+      "untrusted": true
+    }
+  ]
+}

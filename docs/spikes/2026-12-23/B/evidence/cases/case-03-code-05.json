@@ -1,0 +1,89 @@
+{
+  "case_id": "case-03-code-05",
+  "incident_id": "inc-b03",
+  "category": "single_commit",
+  "dev_scenario_id": "code-05",
+  "incident_description": "catalog p95 latency rose from 15ms to 310ms and Redis cache hit rate dropped to 0%.",
+  "ground_truth": {
+    "culprit_commit_sha": "c3d4e5f6a703",
+    "culprit_service": "catalog",
+    "correct_evidence_ids": [
+      "ev-b03-diff",
+      "ev-b03-dep",
+      "ev-b03-prom"
+    ],
+    "abstain_expected": false
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b03-prom",
+      "incident_id": "inc-b03",
+      "kind": "promql",
+      "source": "catalog_cache_hit_ratio",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "fa038cd208ced1d5ad7a274daf7236689aaaa24f6404445766fee008d30d7c8f",
+      "summary": "catalog cache_hit_ratio=0.0 (was 0.88); catalog p95=310ms.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b03-trace",
+      "incident_id": "inc-b03",
+      "kind": "trace_summary",
+      "source": "jaeger:catalog",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "064b6d83ca2c769f2b9468082b8052f9720d855a639e9b9618e3ba14ad6ff760",
+      "summary": "Every catalog GET misses Redis and queries Postgres directly.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b03-log",
+      "incident_id": "inc-b03",
+      "kind": "log_excerpt",
+      "source": "catalog/app.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "290a0fdee97f3a50a9c06bd17ec28f24f7a38996fad3d42cd7227d79476c1833",
+      "summary": "cache miss key=item:None",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b03-graph",
+      "incident_id": "inc-b03",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "a9d4fe7a5e3d66869ea53f997bb0f623cd20d9def7063b9681928721bcc8a957",
+      "summary": "gateway -> catalog -> redis, postgres.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b03-dep",
+      "incident_id": "inc-b03",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "dc47fb2bd57cb294a53b9ab6cd79622541f59385b87fa0e34c0a4b883f5af1a2",
+      "summary": "11:30Z catalog deployed commit c3d4e5f6a703 (kind=code, prev=2233445566cc).",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b03-gitlog",
+      "incident_id": "inc-b03",
+      "kind": "git_log",
+      "source": "shoplab/catalog",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "0ed441f6e9e90f1d65606a669b1d855d3a45f8c2f00b4259fd49cc18da84fcd7",
+      "summary": "c3d4e5f6a703 refactor catalog lookup\n2233445566cc chore: tidy tests",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b03-diff",
+      "incident_id": "inc-b03",
+      "kind": "git_diff",
+      "source": "c3d4e5f6a703",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "c711debe6a678c64f288319a61320c5985f88cf9cb185ab561afa432b9cc589f",
+      "summary": "- key = f'item:{item_id}'\n+ key = f'item:{req.args.get(\"id\")}'",
+      "untrusted": true
+    }
+  ]
+}

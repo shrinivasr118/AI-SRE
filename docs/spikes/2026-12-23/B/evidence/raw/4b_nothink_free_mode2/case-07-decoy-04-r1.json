@@ -1,0 +1,108 @@
+{
+  "record": {
+    "config": "4b_nothink_free",
+    "mode": "mode2",
+    "case_id": "case-07-decoy-04",
+    "category": "single_commit",
+    "dev_scenario_id": "decoy-04",
+    "repeat": 1,
+    "seed": 101,
+    "wall_s": 2.813,
+    "tokens_per_s": 96.92,
+    "steps": 2,
+    "hit_step_limit": false,
+    "valid_tool_calls": 4,
+    "total_tool_calls": 4,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": true,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "responses": [
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:19:33.5742216Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_k6n5f556",
+            "function": {
+              "index": 0,
+              "name": "get_logs",
+              "arguments": {
+                "service": "payments"
+              }
+            }
+          },
+          {
+            "id": "call_oc7oo6vs",
+            "function": {
+              "index": 1,
+              "name": "get_trace_summary",
+              "arguments": {
+                "service": "payments"
+              }
+            }
+          },
+          {
+            "id": "call_o04lkufl",
+            "function": {
+              "index": 2,
+              "name": "query_prometheus",
+              "arguments": {
+                "query": "sum by (service) (rate(http_requests_duration_seconds{status!~\"5..\"} [5m]))"
+              }
+            }
+          },
+          {
+            "id": "call_45lsv87x",
+            "function": {
+              "index": 3,
+              "name": "git_log",
+              "arguments": {
+                "service": "payments"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1166100600,
+      "load_duration": 2594700,
+      "prompt_eval_count": 587,
+      "prompt_eval_cached_count": 534,
+      "prompt_eval_duration": 22678000,
+      "eval_count": 105,
+      "eval_duration": 1063195999,
+      "_wall_s": 1.167
+    },
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:19:35.2203226Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"incident_id\": \"inc-b07\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"A KeyError in the refund_handler() function is causing 15% of payments requests to return 5xx errors.\",\n      \"confidence\": 0.9,\n      \"evidence_ids\": [\"ev-b07-log\", \"ev-b07-trace\", \"ev-b07-prom\"],\n      \"suspected_service\": \"payments\",\n      \"suspected_commit_sha\": \"a7b8c9d0e107\"\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1645481700,
+      "load_duration": 2792900,
+      "prompt_eval_count": 1353,
+      "prompt_eval_cached_count": 583,
+      "prompt_eval_duration": 172806000,
+      "eval_count": 140,
+      "eval_duration": 1464741000,
+      "_wall_s": 1.646
+    }
+  ]
+}

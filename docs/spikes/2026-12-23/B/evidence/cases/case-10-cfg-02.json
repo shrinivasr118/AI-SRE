@@ -1,0 +1,89 @@
+{
+  "case_id": "case-10-cfg-02",
+  "incident_id": "inc-b10",
+  "category": "config",
+  "dev_scenario_id": "cfg-02",
+  "incident_description": "payments p95 latency jumped from 28ms to 850ms at 15:20Z with no code deploy.",
+  "ground_truth": {
+    "culprit_commit_sha": "d0e1f2a3b410",
+    "culprit_service": "payments",
+    "correct_evidence_ids": [
+      "ev-b10-diff",
+      "ev-b10-dep",
+      "ev-b10-prom"
+    ],
+    "abstain_expected": false
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b10-prom",
+      "incident_id": "inc-b10",
+      "kind": "promql",
+      "source": "payments_p95",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "2f05448f555ffe3e0d470f94b5719e677c134efc56f4b77790e6fb28d1ef3b69",
+      "summary": "payments p95=850ms starting 15:20Z.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b10-trace",
+      "incident_id": "inc-b10",
+      "kind": "trace_summary",
+      "source": "jaeger:payments",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "b66ef88f268c68bff6e6968e579c8b2378a63757a1e463315ca782a9c3add9e9",
+      "summary": "payments executes deep_fraud_check span taking 820ms.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b10-log",
+      "incident_id": "inc-b10",
+      "kind": "log_excerpt",
+      "source": "payments/app.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "c3f5e87f78cf1539465a09e7507e0772a880ccb839529db7359a94232fc4d3f6",
+      "summary": "flag ENABLE_DEEP_FRAUD=true active",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b10-graph",
+      "incident_id": "inc-b10",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "40dcec4d1fefa5fe73af0b81ed35f1cdf61a061ce78b01c74cf29344ebefb0dc",
+      "summary": "gateway -> orders -> payments.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b10-dep",
+      "incident_id": "inc-b10",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "681702bbdc818ee7b47c40cacd929069205953bff1a28291fd207ef6bbba2078",
+      "summary": "15:19Z payments deployed d0e1f2a3b410 (kind=flag, prev=222233334444).",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b10-gitlog",
+      "incident_id": "inc-b10",
+      "kind": "git_log",
+      "source": "shoplab/payments",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "c02da0f9434695d959054813fe0e9b03e11ff3f8dbd3c9b22f2eb4a5cc2022bc",
+      "summary": "d0e1f2a3b410 toggle runtime flag\n222233334444 chore: update docs",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b10-diff",
+      "incident_id": "inc-b10",
+      "kind": "git_diff",
+      "source": "d0e1f2a3b410",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "887b5bce22b7dfbfeadb15d5fde4a471666add85b0afbf6e117c055392fa9af7",
+      "summary": "- ENABLE_DEEP_FRAUD=false\n+ ENABLE_DEEP_FRAUD=true",
+      "untrusted": true
+    }
+  ]
+}

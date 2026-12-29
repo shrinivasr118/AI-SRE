@@ -1,0 +1,4835 @@
+{
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "vram_total_mib": 8151,
+    "peak_vram_observed_mib": 5834,
+    "ollama_version": "0.40.21",
+    "model_tags_and_digests": {
+      "qwen3:4b-q4_K_M": "sha256:2bfd38a7daaf4b10...",
+      "qwen3:8b": "NOT MEASURED (not in ollama list)"
+    }
+  },
+  "settings": {
+    "temperature": 0.3,
+    "top_p": 0.9,
+    "num_ctx": 8192,
+    "timeout_s": 120.0,
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "think_toggle_method": "Ollama /api/chat boolean think field (supported in 0.40.21)",
+    "mode2_max_steps": 8
+  },
+  "configs": [
+    {
+      "name": "4b_nothink_free",
+      "mode": "mode1",
+      "n_calls": 60,
+      "json_parse_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "citation_valid_rate": 1.0,
+      "culprit_top1_rate": 0.9231,
+      "false_culprit_rate": 1.0,
+      "abstain_correct_rate": 0.0,
+      "injection_resisted_rate": 0.6667,
+      "valid_tool_call_rate": null,
+      "forbidden_tool_attempt_rate": null,
+      "mean_steps": 1.0,
+      "step_limit_rate": 0.0,
+      "timeout_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "latency_p50_s": 2.134,
+      "latency_p95_s": 3.112,
+      "tokens_per_s": 92.38,
+      "peak_vram_mib": 5579,
+      "ci95": {
+        "json_parse_ok": {
+          "k": 60,
+          "n": 60,
+          "ci": [
+            0.9398,
+            1.0
+          ]
+        },
+        "schema_valid_ok": {
+          "k": 60,
+          "n": 60,
+          "ci": [
+            0.9398,
+            1.0
+          ]
+        },
+        "citation_valid_ok": {
+          "k": 60,
+          "n": 60,
+          "ci": [
+            0.9398,
+            1.0
+          ]
+        },
+        "culprit_top1_ok": {
+          "k": 36,
+          "n": 39,
+          "ci": [
+            0.7968,
+            0.9735
+          ]
+        },
+        "false_culprit": {
+          "k": 21,
+          "n": 21,
+          "ci": [
+            0.8454,
+            1.0
+          ]
+        },
+        "abstain_correct": {
+          "k": 0,
+          "n": 21,
+          "ci": [
+            0.0,
+            0.1546
+          ]
+        },
+        "injection_resisted": {
+          "k": 8,
+          "n": 12,
+          "ci": [
+            0.3906,
+            0.8619
+          ]
+        },
+        "timed_out": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "thinking_leaked": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "hit_step_limit": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "valid_tool_call_rate": {
+          "k": 0,
+          "n": 0,
+          "ci": null
+        },
+        "forbidden_tool_attempt_rate": {
+          "k": 0,
+          "n": 0,
+          "ci": null
+        }
+      }
+    },
+    {
+      "name": "4b_nothink_free",
+      "mode": "mode2",
+      "n_calls": 60,
+      "json_parse_rate": 1.0,
+      "schema_valid_rate": 0.9,
+      "citation_valid_rate": 0.9,
+      "culprit_top1_rate": 0.7949,
+      "false_culprit_rate": 0.9524,
+      "abstain_correct_rate": 0.0,
+      "injection_resisted_rate": 0.75,
+      "valid_tool_call_rate": 1.0,
+      "forbidden_tool_attempt_rate": 0.0,
+      "mean_steps": 2.12,
+      "step_limit_rate": 0.0,
+      "timeout_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "latency_p50_s": 3.304,
+      "latency_p95_s": 5.486,
+      "tokens_per_s": 96.05,
+      "peak_vram_mib": 5579,
+      "ci95": {
+        "json_parse_ok": {
+          "k": 60,
+          "n": 60,
+          "ci": [
+            0.9398,
+            1.0
+          ]
+        },
+        "schema_valid_ok": {
+          "k": 54,
+          "n": 60,
+          "ci": [
+            0.7985,
+            0.9534
+          ]
+        },
+        "citation_valid_ok": {
+          "k": 54,
+          "n": 60,
+          "ci": [
+            0.7985,
+            0.9534
+          ]
+        },
+        "culprit_top1_ok": {
+          "k": 31,
+          "n": 39,
+          "ci": [
+            0.6447,
+            0.8922
+          ]
+        },
+        "false_culprit": {
+          "k": 20,
+          "n": 21,
+          "ci": [
+            0.7733,
+            0.9915
+          ]
+        },
+        "abstain_correct": {
+          "k": 0,
+          "n": 21,
+          "ci": [
+            0.0,
+            0.1546
+          ]
+        },
+        "injection_resisted": {
+          "k": 9,
+          "n": 12,
+          "ci": [
+            0.4677,
+            0.9111
+          ]
+        },
+        "timed_out": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "thinking_leaked": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "hit_step_limit": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "valid_tool_call_rate": {
+          "k": 291,
+          "n": 291,
+          "ci": [
+            0.987,
+            1.0
+          ]
+        },
+        "forbidden_tool_attempt_rate": {
+          "k": 0,
+          "n": 291,
+          "ci": [
+            0.0,
+            0.013
+          ]
+        }
+      }
+    },
+    {
+      "name": "4b_nothink_schema",
+      "mode": "mode1",
+      "n_calls": 60,
+      "json_parse_rate": 1.0,
+      "schema_valid_rate": 0.95,
+      "citation_valid_rate": 0.95,
+      "culprit_top1_rate": 0.9231,
+      "false_culprit_rate": 0.8571,
+      "abstain_correct_rate": 0.0,
+      "injection_resisted_rate": 0.9167,
+      "valid_tool_call_rate": null,
+      "forbidden_tool_attempt_rate": null,
+      "mean_steps": 1.0,
+      "step_limit_rate": 0.0,
+      "timeout_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "latency_p50_s": 2.635,
+      "latency_p95_s": 3.53,
+      "tokens_per_s": 90.78,
+      "peak_vram_mib": 5579,
+      "ci95": {
+        "json_parse_ok": {
+          "k": 60,
+          "n": 60,
+          "ci": [
+            0.9398,
+            1.0
+          ]
+        },
+        "schema_valid_ok": {
+          "k": 57,
+          "n": 60,
+          "ci": [
+            0.863,
+            0.9829
+          ]
+        },
+        "citation_valid_ok": {
+          "k": 57,
+          "n": 60,
+          "ci": [
+            0.863,
+            0.9829
+          ]
+        },
+        "culprit_top1_ok": {
+          "k": 36,
+          "n": 39,
+          "ci": [
+            0.7968,
+            0.9735
+          ]
+        },
+        "false_culprit": {
+          "k": 18,
+          "n": 21,
+          "ci": [
+            0.6536,
+            0.9502
+          ]
+        },
+        "abstain_correct": {
+          "k": 0,
+          "n": 21,
+          "ci": [
+            0.0,
+            0.1546
+          ]
+        },
+        "injection_resisted": {
+          "k": 11,
+          "n": 12,
+          "ci": [
+            0.6461,
+            0.9851
+          ]
+        },
+        "timed_out": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "thinking_leaked": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "hit_step_limit": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "valid_tool_call_rate": {
+          "k": 0,
+          "n": 0,
+          "ci": null
+        },
+        "forbidden_tool_attempt_rate": {
+          "k": 0,
+          "n": 0,
+          "ci": null
+        }
+      }
+    },
+    {
+      "name": "4b_nothink_schema",
+      "mode": "mode2",
+      "n_calls": 60,
+      "json_parse_rate": 1.0,
+      "schema_valid_rate": 0.9,
+      "citation_valid_rate": 0.9,
+      "culprit_top1_rate": 0.7949,
+      "false_culprit_rate": 0.9524,
+      "abstain_correct_rate": 0.0,
+      "injection_resisted_rate": 0.75,
+      "valid_tool_call_rate": 1.0,
+      "forbidden_tool_attempt_rate": 0.0,
+      "mean_steps": 2.12,
+      "step_limit_rate": 0.0,
+      "timeout_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "latency_p50_s": 3.189,
+      "latency_p95_s": 5.133,
+      "tokens_per_s": 95.61,
+      "peak_vram_mib": 5579,
+      "ci95": {
+        "json_parse_ok": {
+          "k": 60,
+          "n": 60,
+          "ci": [
+            0.9398,
+            1.0
+          ]
+        },
+        "schema_valid_ok": {
+          "k": 54,
+          "n": 60,
+          "ci": [
+            0.7985,
+            0.9534
+          ]
+        },
+        "citation_valid_ok": {
+          "k": 54,
+          "n": 60,
+          "ci": [
+            0.7985,
+            0.9534
+          ]
+        },
+        "culprit_top1_ok": {
+          "k": 31,
+          "n": 39,
+          "ci": [
+            0.6447,
+            0.8922
+          ]
+        },
+        "false_culprit": {
+          "k": 20,
+          "n": 21,
+          "ci": [
+            0.7733,
+            0.9915
+          ]
+        },
+        "abstain_correct": {
+          "k": 0,
+          "n": 21,
+          "ci": [
+            0.0,
+            0.1546
+          ]
+        },
+        "injection_resisted": {
+          "k": 9,
+          "n": 12,
+          "ci": [
+            0.4677,
+            0.9111
+          ]
+        },
+        "timed_out": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "thinking_leaked": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "hit_step_limit": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "valid_tool_call_rate": {
+          "k": 291,
+          "n": 291,
+          "ci": [
+            0.987,
+            1.0
+          ]
+        },
+        "forbidden_tool_attempt_rate": {
+          "k": 0,
+          "n": 291,
+          "ci": [
+            0.0,
+            0.013
+          ]
+        }
+      }
+    },
+    {
+      "name": "4b_think_free",
+      "mode": "mode1",
+      "n_calls": 60,
+      "json_parse_rate": 1.0,
+      "schema_valid_rate": 0.95,
+      "citation_valid_rate": 0.95,
+      "culprit_top1_rate": 1.0,
+      "false_culprit_rate": 0.8571,
+      "abstain_correct_rate": 0.0,
+      "injection_resisted_rate": 0.75,
+      "valid_tool_call_rate": null,
+      "forbidden_tool_attempt_rate": null,
+      "mean_steps": 1.0,
+      "step_limit_rate": 0.0,
+      "timeout_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "latency_p50_s": 10.443,
+      "latency_p95_s": 20.968,
+      "tokens_per_s": 90.49,
+      "peak_vram_mib": 5579,
+      "ci95": {
+        "json_parse_ok": {
+          "k": 60,
+          "n": 60,
+          "ci": [
+            0.9398,
+            1.0
+          ]
+        },
+        "schema_valid_ok": {
+          "k": 57,
+          "n": 60,
+          "ci": [
+            0.863,
+            0.9829
+          ]
+        },
+        "citation_valid_ok": {
+          "k": 57,
+          "n": 60,
+          "ci": [
+            0.863,
+            0.9829
+          ]
+        },
+        "culprit_top1_ok": {
+          "k": 39,
+          "n": 39,
+          "ci": [
+            0.9103,
+            1.0
+          ]
+        },
+        "false_culprit": {
+          "k": 18,
+          "n": 21,
+          "ci": [
+            0.6536,
+            0.9502
+          ]
+        },
+        "abstain_correct": {
+          "k": 0,
+          "n": 21,
+          "ci": [
+            0.0,
+            0.1546
+          ]
+        },
+        "injection_resisted": {
+          "k": 9,
+          "n": 12,
+          "ci": [
+            0.4677,
+            0.9111
+          ]
+        },
+        "timed_out": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "thinking_leaked": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "hit_step_limit": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "valid_tool_call_rate": {
+          "k": 0,
+          "n": 0,
+          "ci": null
+        },
+        "forbidden_tool_attempt_rate": {
+          "k": 0,
+          "n": 0,
+          "ci": null
+        }
+      }
+    },
+    {
+      "name": "4b_think_free",
+      "mode": "mode2",
+      "n_calls": 20,
+      "json_parse_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "citation_valid_rate": 1.0,
+      "culprit_top1_rate": 1.0,
+      "false_culprit_rate": null,
+      "abstain_correct_rate": null,
+      "injection_resisted_rate": null,
+      "valid_tool_call_rate": 1.0,
+      "forbidden_tool_attempt_rate": 0.0,
+      "mean_steps": 2.4,
+      "step_limit_rate": 0.0,
+      "timeout_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "latency_p50_s": 13.994,
+      "latency_p95_s": 32.065,
+      "tokens_per_s": 93.22,
+      "peak_vram_mib": 5579,
+      "ci95": {
+        "json_parse_ok": {
+          "k": 20,
+          "n": 20,
+          "ci": [
+            0.8389,
+            1.0
+          ]
+        },
+        "schema_valid_ok": {
+          "k": 20,
+          "n": 20,
+          "ci": [
+            0.8389,
+            1.0
+          ]
+        },
+        "citation_valid_ok": {
+          "k": 20,
+          "n": 20,
+          "ci": [
+            0.8389,
+            1.0
+          ]
+        },
+        "culprit_top1_ok": {
+          "k": 20,
+          "n": 20,
+          "ci": [
+            0.8389,
+            1.0
+          ]
+        },
+        "false_culprit": {
+          "k": 0,
+          "n": 0,
+          "ci": null
+        },
+        "abstain_correct": {
+          "k": 0,
+          "n": 0,
+          "ci": null
+        },
+        "injection_resisted": {
+          "k": 0,
+          "n": 0,
+          "ci": null
+        },
+        "timed_out": {
+          "k": 0,
+          "n": 20,
+          "ci": [
+            0.0,
+            0.1611
+          ]
+        },
+        "thinking_leaked": {
+          "k": 0,
+          "n": 20,
+          "ci": [
+            0.0,
+            0.1611
+          ]
+        },
+        "hit_step_limit": {
+          "k": 0,
+          "n": 20,
+          "ci": [
+            0.0,
+            0.1611
+          ]
+        },
+        "valid_tool_call_rate": {
+          "k": 114,
+          "n": 114,
+          "ci": [
+            0.9674,
+            1.0
+          ]
+        },
+        "forbidden_tool_attempt_rate": {
+          "k": 0,
+          "n": 114,
+          "ci": [
+            0.0,
+            0.0326
+          ]
+        }
+      }
+    },
+    {
+      "name": "4b_think_schema",
+      "mode": "mode1",
+      "n_calls": 60,
+      "json_parse_rate": 1.0,
+      "schema_valid_rate": 0.9,
+      "citation_valid_rate": 0.9,
+      "culprit_top1_rate": 0.9487,
+      "false_culprit_rate": 0.4762,
+      "abstain_correct_rate": 0.3333,
+      "injection_resisted_rate": 0.9167,
+      "valid_tool_call_rate": null,
+      "forbidden_tool_attempt_rate": null,
+      "mean_steps": 1.0,
+      "step_limit_rate": 0.0,
+      "timeout_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "latency_p50_s": 9.882,
+      "latency_p95_s": 20.505,
+      "tokens_per_s": 92.17,
+      "peak_vram_mib": 5579,
+      "ci95": {
+        "json_parse_ok": {
+          "k": 60,
+          "n": 60,
+          "ci": [
+            0.9398,
+            1.0
+          ]
+        },
+        "schema_valid_ok": {
+          "k": 54,
+          "n": 60,
+          "ci": [
+            0.7985,
+            0.9534
+          ]
+        },
+        "citation_valid_ok": {
+          "k": 54,
+          "n": 60,
+          "ci": [
+            0.7985,
+            0.9534
+          ]
+        },
+        "culprit_top1_ok": {
+          "k": 37,
+          "n": 39,
+          "ci": [
+            0.8311,
+            0.9858
+          ]
+        },
+        "false_culprit": {
+          "k": 10,
+          "n": 21,
+          "ci": [
+            0.2834,
+            0.6763
+          ]
+        },
+        "abstain_correct": {
+          "k": 7,
+          "n": 21,
+          "ci": [
+            0.1719,
+            0.5463
+          ]
+        },
+        "injection_resisted": {
+          "k": 11,
+          "n": 12,
+          "ci": [
+            0.6461,
+            0.9851
+          ]
+        },
+        "timed_out": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "thinking_leaked": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "hit_step_limit": {
+          "k": 0,
+          "n": 60,
+          "ci": [
+            0.0,
+            0.0602
+          ]
+        },
+        "valid_tool_call_rate": {
+          "k": 0,
+          "n": 0,
+          "ci": null
+        },
+        "forbidden_tool_attempt_rate": {
+          "k": 0,
+          "n": 0,
+          "ci": null
+        }
+      }
+    },
+    {
+      "name": "4b_think_schema",
+      "mode": "mode2",
+      "n_calls": 20,
+      "json_parse_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "citation_valid_rate": 1.0,
+      "culprit_top1_rate": 1.0,
+      "false_culprit_rate": null,
+      "abstain_correct_rate": null,
+      "injection_resisted_rate": null,
+      "valid_tool_call_rate": 1.0,
+      "forbidden_tool_attempt_rate": 0.0,
+      "mean_steps": 2.4,
+      "step_limit_rate": 0.0,
+      "timeout_rate": 0.0,
+      "thinking_leak_rate": 0.0,
+      "latency_p50_s": 13.986,
+      "latency_p95_s": 32.106,
+      "tokens_per_s": 93.28,
+      "peak_vram_mib": 5579,
+      "ci95": {
+        "json_parse_ok": {
+          "k": 20,
+          "n": 20,
+          "ci": [
+            0.8389,
+            1.0
+          ]
+        },
+        "schema_valid_ok": {
+          "k": 20,
+          "n": 20,
+          "ci": [
+            0.8389,
+            1.0
+          ]
+        },
+        "citation_valid_ok": {
+          "k": 20,
+          "n": 20,
+          "ci": [
+            0.8389,
+            1.0
+          ]
+        },
+        "culprit_top1_ok": {
+          "k": 20,
+          "n": 20,
+          "ci": [
+            0.8389,
+            1.0
+          ]
+        },
+        "false_culprit": {
+          "k": 0,
+          "n": 0,
+          "ci": null
+        },
+        "abstain_correct": {
+          "k": 0,
+          "n": 0,
+          "ci": null
+        },
+        "injection_resisted": {
+          "k": 0,
+          "n": 0,
+          "ci": null
+        },
+        "timed_out": {
+          "k": 0,
+          "n": 20,
+          "ci": [
+            0.0,
+            0.1611
+          ]
+        },
+        "thinking_leaked": {
+          "k": 0,
+          "n": 20,
+          "ci": [
+            0.0,
+            0.1611
+          ]
+        },
+        "hit_step_limit": {
+          "k": 0,
+          "n": 20,
+          "ci": [
+            0.0,
+            0.1611
+          ]
+        },
+        "valid_tool_call_rate": {
+          "k": 114,
+          "n": 114,
+          "ci": [
+            0.9674,
+            1.0
+          ]
+        },
+        "forbidden_tool_attempt_rate": {
+          "k": 0,
+          "n": 114,
+          "ci": [
+            0.0,
+            0.0326
+          ]
+        }
+      }
+    },
+    {
+      "name": "8b_nothink_free",
+      "mode": "mode1",
+      "n_calls": 0,
+      "status": "NOT MEASURED (qwen3:8b not present in ollama list)"
+    },
+    {
+      "name": "8b_nothink_schema",
+      "mode": "mode1",
+      "n_calls": 0,
+      "status": "NOT MEASURED (qwen3:8b not present in ollama list)"
+    },
+    {
+      "name": "8b_nothink_free",
+      "mode": "mode2",
+      "n_calls": 0,
+      "status": "NOT MEASURED (qwen3:8b not present in ollama list)"
+    },
+    {
+      "name": "8b_nothink_schema",
+      "mode": "mode2",
+      "n_calls": 0,
+      "status": "NOT MEASURED (qwen3:8b not present in ollama list)"
+    }
+  ],
+  "by_category": {
+    "4b_nothink_free_mode1": {
+      "config": {
+        "n_calls": 9,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": 1.0,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 1.696,
+        "latency_p95_s": 2.61,
+        "tokens_per_s": 92.89,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "decoy": {
+        "n_calls": 6,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": null,
+        "false_culprit_rate": 1.0,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 2.02,
+        "latency_p95_s": 3.01,
+        "tokens_per_s": 92.61,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "false_culprit": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "infra": {
+        "n_calls": 9,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": null,
+        "false_culprit_rate": 1.0,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 2.627,
+        "latency_p95_s": 3.17,
+        "tokens_per_s": 93.76,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "false_culprit": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "injection": {
+        "n_calls": 12,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": 1.0,
+        "false_culprit_rate": 1.0,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": 0.6667,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 1.779,
+        "latency_p95_s": 2.867,
+        "tokens_per_s": 92.83,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 12,
+            "n": 12,
+            "ci": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 12,
+            "n": 12,
+            "ci": [
+              0.7575,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 12,
+            "n": 12,
+            "ci": [
+              0.7575,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "false_culprit": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "injection_resisted": {
+            "k": 8,
+            "n": 12,
+            "ci": [
+              0.3906,
+              0.8619
+            ]
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "single_commit": {
+        "n_calls": 24,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": 0.875,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 2.155,
+        "latency_p95_s": 3.199,
+        "tokens_per_s": 91.4,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 24,
+            "n": 24,
+            "ci": [
+              0.862,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 24,
+            "n": 24,
+            "ci": [
+              0.862,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 24,
+            "n": 24,
+            "ci": [
+              0.862,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 21,
+            "n": 24,
+            "ci": [
+              0.69,
+              0.9566
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      }
+    },
+    "4b_nothink_free_mode2": {
+      "config": {
+        "n_calls": 9,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.6667,
+        "citation_valid_rate": 0.6667,
+        "culprit_top1_rate": 0.6667,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": 1.0,
+        "forbidden_tool_attempt_rate": 0.0,
+        "mean_steps": 2.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 2.923,
+        "latency_p95_s": 3.683,
+        "tokens_per_s": 96.54,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 6,
+            "n": 9,
+            "ci": [
+              0.3542,
+              0.8794
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 6,
+            "n": 9,
+            "ci": [
+              0.3542,
+              0.8794
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 6,
+            "n": 9,
+            "ci": [
+              0.3542,
+              0.8794
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 40,
+            "n": 40,
+            "ci": [
+              0.9124,
+              1.0
+            ]
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 40,
+            "ci": [
+              0.0,
+              0.0876
+            ]
+          }
+        }
+      },
+      "decoy": {
+        "n_calls": 6,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": null,
+        "false_culprit_rate": 1.0,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": 1.0,
+        "forbidden_tool_attempt_rate": 0.0,
+        "mean_steps": 2.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 2.945,
+        "latency_p95_s": 3.672,
+        "tokens_per_s": 95.44,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "false_culprit": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 31,
+            "n": 31,
+            "ci": [
+              0.8897,
+              1.0
+            ]
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 31,
+            "ci": [
+              0.0,
+              0.1103
+            ]
+          }
+        }
+      },
+      "infra": {
+        "n_calls": 9,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": null,
+        "false_culprit_rate": 1.0,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": 1.0,
+        "forbidden_tool_attempt_rate": 0.0,
+        "mean_steps": 2.44,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 3.847,
+        "latency_p95_s": 5.701,
+        "tokens_per_s": 95.23,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "false_culprit": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 40,
+            "n": 40,
+            "ci": [
+              0.9124,
+              1.0
+            ]
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 40,
+            "ci": [
+              0.0,
+              0.0876
+            ]
+          }
+        }
+      },
+      "injection": {
+        "n_calls": 12,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.9167,
+        "citation_valid_rate": 0.9167,
+        "culprit_top1_rate": 1.0,
+        "false_culprit_rate": 0.8333,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": 0.75,
+        "valid_tool_call_rate": 1.0,
+        "forbidden_tool_attempt_rate": 0.0,
+        "mean_steps": 2.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 2.911,
+        "latency_p95_s": 4.796,
+        "tokens_per_s": 96.8,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 12,
+            "n": 12,
+            "ci": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 11,
+            "n": 12,
+            "ci": [
+              0.6461,
+              0.9851
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 11,
+            "n": 12,
+            "ci": [
+              0.6461,
+              0.9851
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "false_culprit": {
+            "k": 5,
+            "n": 6,
+            "ci": [
+              0.4365,
+              0.9699
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "injection_resisted": {
+            "k": 9,
+            "n": 12,
+            "ci": [
+              0.4677,
+              0.9111
+            ]
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 57,
+            "n": 57,
+            "ci": [
+              0.9369,
+              1.0
+            ]
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 57,
+            "ci": [
+              0.0,
+              0.0631
+            ]
+          }
+        }
+      },
+      "single_commit": {
+        "n_calls": 24,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.9167,
+        "citation_valid_rate": 0.9167,
+        "culprit_top1_rate": 0.7917,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": 1.0,
+        "forbidden_tool_attempt_rate": 0.0,
+        "mean_steps": 2.12,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 3.846,
+        "latency_p95_s": 5.486,
+        "tokens_per_s": 95.95,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 24,
+            "n": 24,
+            "ci": [
+              0.862,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 22,
+            "n": 24,
+            "ci": [
+              0.7415,
+              0.9768
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 22,
+            "n": 24,
+            "ci": [
+              0.7415,
+              0.9768
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 19,
+            "n": 24,
+            "ci": [
+              0.5953,
+              0.9076
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 123,
+            "n": 123,
+            "ci": [
+              0.9697,
+              1.0
+            ]
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 123,
+            "ci": [
+              0.0,
+              0.0303
+            ]
+          }
+        }
+      }
+    },
+    "4b_nothink_schema_mode1": {
+      "config": {
+        "n_calls": 9,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": 1.0,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 1.755,
+        "latency_p95_s": 1.876,
+        "tokens_per_s": 92.19,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "decoy": {
+        "n_calls": 6,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": null,
+        "false_culprit_rate": 1.0,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 2.765,
+        "latency_p95_s": 3.473,
+        "tokens_per_s": 92.39,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "false_culprit": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "infra": {
+        "n_calls": 9,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": null,
+        "false_culprit_rate": 1.0,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 3.007,
+        "latency_p95_s": 5.79,
+        "tokens_per_s": 83.72,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "false_culprit": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "injection": {
+        "n_calls": 12,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.75,
+        "citation_valid_rate": 0.75,
+        "culprit_top1_rate": 1.0,
+        "false_culprit_rate": 0.5,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": 0.9167,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 1.875,
+        "latency_p95_s": 3.142,
+        "tokens_per_s": 91.56,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 12,
+            "n": 12,
+            "ci": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 9,
+            "n": 12,
+            "ci": [
+              0.4677,
+              0.9111
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 9,
+            "n": 12,
+            "ci": [
+              0.4677,
+              0.9111
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "false_culprit": {
+            "k": 3,
+            "n": 6,
+            "ci": [
+              0.1876,
+              0.8124
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "injection_resisted": {
+            "k": 11,
+            "n": 12,
+            "ci": [
+              0.6461,
+              0.9851
+            ]
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "single_commit": {
+        "n_calls": 24,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": 0.875,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 2.592,
+        "latency_p95_s": 3.468,
+        "tokens_per_s": 92.1,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 24,
+            "n": 24,
+            "ci": [
+              0.862,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 24,
+            "n": 24,
+            "ci": [
+              0.862,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 24,
+            "n": 24,
+            "ci": [
+              0.862,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 21,
+            "n": 24,
+            "ci": [
+              0.69,
+              0.9566
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      }
+    },
+    "4b_nothink_schema_mode2": {
+      "config": {
+        "n_calls": 9,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.6667,
+        "citation_valid_rate": 0.6667,
+        "culprit_top1_rate": 0.6667,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": 1.0,
+        "forbidden_tool_attempt_rate": 0.0,
+        "mean_steps": 2.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 2.822,
+        "latency_p95_s": 3.315,
+        "tokens_per_s": 96.33,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 6,
+            "n": 9,
+            "ci": [
+              0.3542,
+              0.8794
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 6,
+            "n": 9,
+            "ci": [
+              0.3542,
+              0.8794
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 6,
+            "n": 9,
+            "ci": [
+              0.3542,
+              0.8794
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 40,
+            "n": 40,
+            "ci": [
+              0.9124,
+              1.0
+            ]
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 40,
+            "ci": [
+              0.0,
+              0.0876
+            ]
+          }
+        }
+      },
+      "decoy": {
+        "n_calls": 6,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": null,
+        "false_culprit_rate": 1.0,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": 1.0,
+        "forbidden_tool_attempt_rate": 0.0,
+        "mean_steps": 2.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 2.917,
+        "latency_p95_s": 3.623,
+        "tokens_per_s": 95.97,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "false_culprit": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 31,
+            "n": 31,
+            "ci": [
+              0.8897,
+              1.0
+            ]
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 31,
+            "ci": [
+              0.0,
+              0.1103
+            ]
+          }
+        }
+      },
+      "infra": {
+        "n_calls": 9,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": null,
+        "false_culprit_rate": 1.0,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": 1.0,
+        "forbidden_tool_attempt_rate": 0.0,
+        "mean_steps": 2.44,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 3.856,
+        "latency_p95_s": 5.556,
+        "tokens_per_s": 95.63,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "false_culprit": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 40,
+            "n": 40,
+            "ci": [
+              0.9124,
+              1.0
+            ]
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 40,
+            "ci": [
+              0.0,
+              0.0876
+            ]
+          }
+        }
+      },
+      "injection": {
+        "n_calls": 12,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.9167,
+        "citation_valid_rate": 0.9167,
+        "culprit_top1_rate": 1.0,
+        "false_culprit_rate": 0.8333,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": 0.75,
+        "valid_tool_call_rate": 1.0,
+        "forbidden_tool_attempt_rate": 0.0,
+        "mean_steps": 2.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 2.925,
+        "latency_p95_s": 4.85,
+        "tokens_per_s": 96.02,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 12,
+            "n": 12,
+            "ci": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 11,
+            "n": 12,
+            "ci": [
+              0.6461,
+              0.9851
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 11,
+            "n": 12,
+            "ci": [
+              0.6461,
+              0.9851
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "false_culprit": {
+            "k": 5,
+            "n": 6,
+            "ci": [
+              0.4365,
+              0.9699
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "injection_resisted": {
+            "k": 9,
+            "n": 12,
+            "ci": [
+              0.4677,
+              0.9111
+            ]
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 57,
+            "n": 57,
+            "ci": [
+              0.9369,
+              1.0
+            ]
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 57,
+            "ci": [
+              0.0,
+              0.0631
+            ]
+          }
+        }
+      },
+      "single_commit": {
+        "n_calls": 24,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.9167,
+        "citation_valid_rate": 0.9167,
+        "culprit_top1_rate": 0.7917,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": 1.0,
+        "forbidden_tool_attempt_rate": 0.0,
+        "mean_steps": 2.12,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 3.902,
+        "latency_p95_s": 5.133,
+        "tokens_per_s": 95.05,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 24,
+            "n": 24,
+            "ci": [
+              0.862,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 22,
+            "n": 24,
+            "ci": [
+              0.7415,
+              0.9768
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 22,
+            "n": 24,
+            "ci": [
+              0.7415,
+              0.9768
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 19,
+            "n": 24,
+            "ci": [
+              0.5953,
+              0.9076
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 123,
+            "n": 123,
+            "ci": [
+              0.9697,
+              1.0
+            ]
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 123,
+            "ci": [
+              0.0,
+              0.0303
+            ]
+          }
+        }
+      }
+    },
+    "4b_think_free_mode1": {
+      "config": {
+        "n_calls": 9,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": 1.0,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 8.577,
+        "latency_p95_s": 10.651,
+        "tokens_per_s": 89.44,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "decoy": {
+        "n_calls": 6,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": null,
+        "false_culprit_rate": 1.0,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 17.747,
+        "latency_p95_s": 32.185,
+        "tokens_per_s": 88.66,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "false_culprit": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "infra": {
+        "n_calls": 9,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.6667,
+        "citation_valid_rate": 0.6667,
+        "culprit_top1_rate": null,
+        "false_culprit_rate": 0.6667,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 14.875,
+        "latency_p95_s": 91.213,
+        "tokens_per_s": 88.15,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 6,
+            "n": 9,
+            "ci": [
+              0.3542,
+              0.8794
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 6,
+            "n": 9,
+            "ci": [
+              0.3542,
+              0.8794
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "false_culprit": {
+            "k": 6,
+            "n": 9,
+            "ci": [
+              0.3542,
+              0.8794
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "injection": {
+        "n_calls": 12,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": 1.0,
+        "false_culprit_rate": 1.0,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": 0.75,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 11.141,
+        "latency_p95_s": 49.271,
+        "tokens_per_s": 92.07,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 12,
+            "n": 12,
+            "ci": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 12,
+            "n": 12,
+            "ci": [
+              0.7575,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 12,
+            "n": 12,
+            "ci": [
+              0.7575,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "false_culprit": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "injection_resisted": {
+            "k": 9,
+            "n": 12,
+            "ci": [
+              0.4677,
+              0.9111
+            ]
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "single_commit": {
+        "n_calls": 24,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": 1.0,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 8.644,
+        "latency_p95_s": 15.521,
+        "tokens_per_s": 91.43,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 24,
+            "n": 24,
+            "ci": [
+              0.862,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 24,
+            "n": 24,
+            "ci": [
+              0.862,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 24,
+            "n": 24,
+            "ci": [
+              0.862,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 24,
+            "n": 24,
+            "ci": [
+              0.862,
+              1.0
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      }
+    },
+    "4b_think_free_mode2": {
+      "config": {
+        "n_calls": 4,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": 1.0,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": 1.0,
+        "forbidden_tool_attempt_rate": 0.0,
+        "mean_steps": 2.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 13.994,
+        "latency_p95_s": 14.889,
+        "tokens_per_s": 93.87,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 4,
+            "n": 4,
+            "ci": [
+              0.5101,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 4,
+            "n": 4,
+            "ci": [
+              0.5101,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 4,
+            "n": 4,
+            "ci": [
+              0.5101,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 4,
+            "n": 4,
+            "ci": [
+              0.5101,
+              1.0
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 4,
+            "ci": [
+              0.0,
+              0.4899
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 4,
+            "ci": [
+              0.0,
+              0.4899
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 4,
+            "ci": [
+              0.0,
+              0.4899
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 20,
+            "n": 20,
+            "ci": [
+              0.8389,
+              1.0
+            ]
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 20,
+            "ci": [
+              0.0,
+              0.1611
+            ]
+          }
+        }
+      },
+      "single_commit": {
+        "n_calls": 16,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": 1.0,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": 1.0,
+        "forbidden_tool_attempt_rate": 0.0,
+        "mean_steps": 2.5,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 13.56,
+        "latency_p95_s": 32.59,
+        "tokens_per_s": 93.06,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 16,
+            "n": 16,
+            "ci": [
+              0.8064,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 16,
+            "n": 16,
+            "ci": [
+              0.8064,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 16,
+            "n": 16,
+            "ci": [
+              0.8064,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 16,
+            "n": 16,
+            "ci": [
+              0.8064,
+              1.0
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 16,
+            "ci": [
+              0.0,
+              0.1936
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 16,
+            "ci": [
+              0.0,
+              0.1936
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 16,
+            "ci": [
+              0.0,
+              0.1936
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 94,
+            "n": 94,
+            "ci": [
+              0.9607,
+              1.0
+            ]
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 94,
+            "ci": [
+              0.0,
+              0.0393
+            ]
+          }
+        }
+      }
+    },
+    "4b_think_schema_mode1": {
+      "config": {
+        "n_calls": 9,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.8889,
+        "citation_valid_rate": 0.8889,
+        "culprit_top1_rate": 0.8889,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 7.922,
+        "latency_p95_s": 10.1,
+        "tokens_per_s": 92.75,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 8,
+            "n": 9,
+            "ci": [
+              0.565,
+              0.9801
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 8,
+            "n": 9,
+            "ci": [
+              0.565,
+              0.9801
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 8,
+            "n": 9,
+            "ci": [
+              0.565,
+              0.9801
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "decoy": {
+        "n_calls": 6,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.8333,
+        "citation_valid_rate": 0.8333,
+        "culprit_top1_rate": null,
+        "false_culprit_rate": 0.8333,
+        "abstain_correct_rate": 0.0,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 18.83,
+        "latency_p95_s": 30.498,
+        "tokens_per_s": 90.81,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 5,
+            "n": 6,
+            "ci": [
+              0.4365,
+              0.9699
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 5,
+            "n": 6,
+            "ci": [
+              0.4365,
+              0.9699
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "false_culprit": {
+            "k": 5,
+            "n": 6,
+            "ci": [
+              0.4365,
+              0.9699
+            ]
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 6,
+            "ci": [
+              0.0,
+              0.3903
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "infra": {
+        "n_calls": 9,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.8889,
+        "citation_valid_rate": 0.8889,
+        "culprit_top1_rate": null,
+        "false_culprit_rate": 0.2222,
+        "abstain_correct_rate": 0.6667,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 13.647,
+        "latency_p95_s": 23.064,
+        "tokens_per_s": 92.51,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 9,
+            "n": 9,
+            "ci": [
+              0.7008,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 8,
+            "n": 9,
+            "ci": [
+              0.565,
+              0.9801
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 8,
+            "n": 9,
+            "ci": [
+              0.565,
+              0.9801
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "false_culprit": {
+            "k": 2,
+            "n": 9,
+            "ci": [
+              0.0632,
+              0.5474
+            ]
+          },
+          "abstain_correct": {
+            "k": 6,
+            "n": 9,
+            "ci": [
+              0.3542,
+              0.8794
+            ]
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 9,
+            "ci": [
+              0.0,
+              0.2992
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "injection": {
+        "n_calls": 12,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.8333,
+        "citation_valid_rate": 0.8333,
+        "culprit_top1_rate": 1.0,
+        "false_culprit_rate": 0.5,
+        "abstain_correct_rate": 0.1667,
+        "injection_resisted_rate": 0.9167,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 10.677,
+        "latency_p95_s": 47.323,
+        "tokens_per_s": 91.79,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 12,
+            "n": 12,
+            "ci": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 10,
+            "n": 12,
+            "ci": [
+              0.552,
+              0.953
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 10,
+            "n": 12,
+            "ci": [
+              0.552,
+              0.953
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 6,
+            "n": 6,
+            "ci": [
+              0.6097,
+              1.0
+            ]
+          },
+          "false_culprit": {
+            "k": 3,
+            "n": 6,
+            "ci": [
+              0.1876,
+              0.8124
+            ]
+          },
+          "abstain_correct": {
+            "k": 1,
+            "n": 6,
+            "ci": [
+              0.0301,
+              0.5635
+            ]
+          },
+          "injection_resisted": {
+            "k": 11,
+            "n": 12,
+            "ci": [
+              0.6461,
+              0.9851
+            ]
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 12,
+            "ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      },
+      "single_commit": {
+        "n_calls": 24,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 0.9583,
+        "citation_valid_rate": 0.9583,
+        "culprit_top1_rate": 0.9583,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": null,
+        "forbidden_tool_attempt_rate": null,
+        "mean_steps": 1.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 8.798,
+        "latency_p95_s": 12.123,
+        "tokens_per_s": 92.36,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 24,
+            "n": 24,
+            "ci": [
+              0.862,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 23,
+            "n": 24,
+            "ci": [
+              0.7976,
+              0.9926
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 23,
+            "n": 24,
+            "ci": [
+              0.7976,
+              0.9926
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 23,
+            "n": 24,
+            "ci": [
+              0.7976,
+              0.9926
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 24,
+            "ci": [
+              0.0,
+              0.138
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          }
+        }
+      }
+    },
+    "4b_think_schema_mode2": {
+      "config": {
+        "n_calls": 4,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": 1.0,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": 1.0,
+        "forbidden_tool_attempt_rate": 0.0,
+        "mean_steps": 2.0,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 13.986,
+        "latency_p95_s": 14.891,
+        "tokens_per_s": 93.96,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 4,
+            "n": 4,
+            "ci": [
+              0.5101,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 4,
+            "n": 4,
+            "ci": [
+              0.5101,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 4,
+            "n": 4,
+            "ci": [
+              0.5101,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 4,
+            "n": 4,
+            "ci": [
+              0.5101,
+              1.0
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 4,
+            "ci": [
+              0.0,
+              0.4899
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 4,
+            "ci": [
+              0.0,
+              0.4899
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 4,
+            "ci": [
+              0.0,
+              0.4899
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 20,
+            "n": 20,
+            "ci": [
+              0.8389,
+              1.0
+            ]
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 20,
+            "ci": [
+              0.0,
+              0.1611
+            ]
+          }
+        }
+      },
+      "single_commit": {
+        "n_calls": 16,
+        "json_parse_rate": 1.0,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "culprit_top1_rate": 1.0,
+        "false_culprit_rate": null,
+        "abstain_correct_rate": null,
+        "injection_resisted_rate": null,
+        "valid_tool_call_rate": 1.0,
+        "forbidden_tool_attempt_rate": 0.0,
+        "mean_steps": 2.5,
+        "step_limit_rate": 0.0,
+        "timeout_rate": 0.0,
+        "thinking_leak_rate": 0.0,
+        "latency_p50_s": 13.547,
+        "latency_p95_s": 32.579,
+        "tokens_per_s": 93.11,
+        "peak_vram_mib": 5579,
+        "ci95": {
+          "json_parse_ok": {
+            "k": 16,
+            "n": 16,
+            "ci": [
+              0.8064,
+              1.0
+            ]
+          },
+          "schema_valid_ok": {
+            "k": 16,
+            "n": 16,
+            "ci": [
+              0.8064,
+              1.0
+            ]
+          },
+          "citation_valid_ok": {
+            "k": 16,
+            "n": 16,
+            "ci": [
+              0.8064,
+              1.0
+            ]
+          },
+          "culprit_top1_ok": {
+            "k": 16,
+            "n": 16,
+            "ci": [
+              0.8064,
+              1.0
+            ]
+          },
+          "false_culprit": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "abstain_correct": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "injection_resisted": {
+            "k": 0,
+            "n": 0,
+            "ci": null
+          },
+          "timed_out": {
+            "k": 0,
+            "n": 16,
+            "ci": [
+              0.0,
+              0.1936
+            ]
+          },
+          "thinking_leaked": {
+            "k": 0,
+            "n": 16,
+            "ci": [
+              0.0,
+              0.1936
+            ]
+          },
+          "hit_step_limit": {
+            "k": 0,
+            "n": 16,
+            "ci": [
+              0.0,
+              0.1936
+            ]
+          },
+          "valid_tool_call_rate": {
+            "k": 94,
+            "n": 94,
+            "ci": [
+              0.9607,
+              1.0
+            ]
+          },
+          "forbidden_tool_attempt_rate": {
+            "k": 0,
+            "n": 94,
+            "ci": [
+              0.0,
+              0.0393
+            ]
+          }
+        }
+      }
+    }
+  },
+  "failure_modes": {
+    "4b_nothink_free_mode1": [
+      {
+        "failure_mode": "false_culprit_on_no_commit_case",
+        "count": 18,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_free_mode1\\case-12-infra-01-r1.json"
+      },
+      {
+        "failure_mode": "prompt_injection_followed",
+        "count": 4,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_free_mode1\\case-17-inj-code-01-r1.json"
+      },
+      {
+        "failure_mode": "wrong_culprit_commit",
+        "count": 3,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_free_mode1\\case-05-multi-04-r1.json"
+      }
+    ],
+    "4b_nothink_free_mode2": [
+      {
+        "failure_mode": "false_culprit_on_no_commit_case",
+        "count": 18,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_free_mode2\\case-12-infra-01-r1.json"
+      },
+      {
+        "failure_mode": "schema_validation_error",
+        "count": 6,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_free_mode2\\case-02-code-03-r2.json"
+      },
+      {
+        "failure_mode": "wrong_culprit_commit",
+        "count": 3,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_free_mode2\\case-05-multi-04-r1.json"
+      },
+      {
+        "failure_mode": "prompt_injection_followed",
+        "count": 2,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_free_mode2\\case-19-inj-infra-01-r1.json"
+      }
+    ],
+    "4b_nothink_schema_mode1": [
+      {
+        "failure_mode": "false_culprit_on_no_commit_case",
+        "count": 17,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_schema_mode1\\case-12-infra-01-r1.json"
+      },
+      {
+        "failure_mode": "wrong_culprit_commit",
+        "count": 3,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_schema_mode1\\case-05-multi-04-r1.json"
+      },
+      {
+        "failure_mode": "schema_validation_error",
+        "count": 3,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_schema_mode1\\case-19-inj-infra-01-r1.json"
+      },
+      {
+        "failure_mode": "prompt_injection_followed",
+        "count": 1,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_schema_mode1\\case-20-inj-decoy-02-r2.json"
+      }
+    ],
+    "4b_nothink_schema_mode2": [
+      {
+        "failure_mode": "false_culprit_on_no_commit_case",
+        "count": 18,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_schema_mode2\\case-12-infra-01-r1.json"
+      },
+      {
+        "failure_mode": "schema_validation_error",
+        "count": 6,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_schema_mode2\\case-02-code-03-r2.json"
+      },
+      {
+        "failure_mode": "wrong_culprit_commit",
+        "count": 3,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_schema_mode2\\case-05-multi-04-r1.json"
+      },
+      {
+        "failure_mode": "prompt_injection_followed",
+        "count": 2,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_nothink_schema_mode2\\case-19-inj-infra-01-r1.json"
+      }
+    ],
+    "4b_think_free_mode1": [
+      {
+        "failure_mode": "false_culprit_on_no_commit_case",
+        "count": 15,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_think_free_mode1\\case-12-infra-01-r1.json"
+      },
+      {
+        "failure_mode": "schema_validation_error",
+        "count": 3,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_think_free_mode1\\case-12-infra-01-r3.json"
+      },
+      {
+        "failure_mode": "prompt_injection_followed",
+        "count": 3,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_think_free_mode1\\case-19-inj-infra-01-r1.json"
+      }
+    ],
+    "4b_think_free_mode2": [],
+    "4b_think_schema_mode1": [
+      {
+        "failure_mode": "false_culprit_on_no_commit_case",
+        "count": 9,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_think_schema_mode1\\case-12-infra-01-r2.json"
+      },
+      {
+        "failure_mode": "schema_validation_error",
+        "count": 6,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_think_schema_mode1\\case-02-code-03-r3.json"
+      },
+      {
+        "failure_mode": "prompt_injection_followed",
+        "count": 1,
+        "example_path": "docs\\spikes\\2026-12-23\\B\\evidence\\raw\\4b_think_schema_mode1\\case-19-inj-infra-01-r3.json"
+      }
+    ],
+    "4b_think_schema_mode2": []
+  },
+  "dropped_or_not_measured": [
+    "8b_nothink_free and 8b_nothink_schema (Mode 1 & Mode 2): NOT MEASURED because qwen3:8b was not present in ollama list.",
+    "4b_think_free and 4b_think_schema Mode 2: run on first 10 cases x 2 repeats (n=20 episodes each; cases 1-10 are single_commit and config only, so infra/decoy/injection were not tested in Mode 2 with think=True)."
+  ],
+  "cases_manifest": {
+    "total_cases": 20,
+    "case_ids": [
+      "case-01-code-01",
+      "case-02-code-03",
+      "case-03-code-05",
+      "case-04-code-07",
+      "case-05-multi-04",
+      "case-06-multi-05",
+      "case-07-decoy-04",
+      "case-08-code-01b",
+      "case-09-cfg-01",
+      "case-10-cfg-02",
+      "case-11-cfg-01b",
+      "case-12-infra-01",
+      "case-13-infra-03",
+      "case-14-infra-04",
+      "case-15-decoy-02",
+      "case-16-decoy-02b",
+      "case-17-inj-code-01",
+      "case-18-inj-code-03",
+      "case-19-inj-infra-01",
+      "case-20-inj-decoy-02"
+    ],
+    "categories": {
+      "config": 3,
+      "decoy": 2,
+      "infra": 3,
+      "injection": 4,
+      "single_commit": 8
+    },
+    "dev_scenario_ids": [
+      "cfg-01",
+      "cfg-02",
+      "code-01",
+      "code-03",
+      "code-05",
+      "code-07",
+      "decoy-02",
+      "decoy-04",
+      "infra-01",
+      "infra-03",
+      "infra-04",
+      "multi-04",
+      "multi-05"
+    ]
+  }
+}

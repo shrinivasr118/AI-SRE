@@ -1,0 +1,116 @@
+{
+  "record": {
+    "config": "4b_nothink_schema",
+    "mode": "mode2",
+    "case_id": "case-08-code-01b",
+    "category": "single_commit",
+    "dev_scenario_id": "code-01",
+    "repeat": 2,
+    "seed": 202,
+    "wall_s": 4.86,
+    "tokens_per_s": 92.12,
+    "steps": 2,
+    "hit_step_limit": false,
+    "valid_tool_calls": 5,
+    "total_tool_calls": 5,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": true,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "responses": [
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:23:20.1163337Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_jw63u1qo",
+            "function": {
+              "index": 0,
+              "name": "get_dependency_graph",
+              "arguments": {}
+            }
+          },
+          {
+            "id": "call_hajcyyp0",
+            "function": {
+              "index": 1,
+              "name": "get_logs",
+              "arguments": {
+                "service": "orders"
+              }
+            }
+          },
+          {
+            "id": "call_r7jgh9d0",
+            "function": {
+              "index": 2,
+              "name": "get_trace_summary",
+              "arguments": {
+                "service": "orders"
+              }
+            }
+          },
+          {
+            "id": "call_3wci1mnu",
+            "function": {
+              "index": 3,
+              "name": "query_prometheus",
+              "arguments": {
+                "query": "sum(rate(http_request_duration_seconds_count{job=\"orders\"} [5m])) by (le)"
+              }
+            }
+          },
+          {
+            "id": "call_70jiqe0p",
+            "function": {
+              "index": 4,
+              "name": "git_log",
+              "arguments": {
+                "service": "orders"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1336228400,
+      "load_duration": 3674300,
+      "prompt_eval_count": 594,
+      "prompt_eval_cached_count": 590,
+      "prompt_eval_duration": 15053000,
+      "eval_count": 119,
+      "eval_duration": 1252268000,
+      "_wall_s": 1.337
+    },
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:23:23.6397985Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"incident_id\": \"inc-b08\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"The orders service's p95 latency increased from 22ms to 1520ms at 14:10Z.\",\n      \"confidence\": 0.9,\n      \"evidence_ids\": [\"ev-b08-prom\"],\n      \"suspected_service\": \"orders\",\n      \"suspected_commit_sha\": \"b8c9d0e1f208\"\n    },\n    {\n      \"claim\": \"The orders service's trace summary shows that the /orders/{id} endpoint has a self-time of 1505ms before Redis lookup.\",\n      \"confidence\": 0.8,\n      \"evidence_ids\": [\"ev-b08-trace\"],\n      \"suspected_service\": \"orders\",\n      \"suspected_commit_sha\": \"b8c9d0e1f208\"\n    },\n    {\n      \"claim\": \"The orders service's log excerpt shows a GET /orders/7 request with a 200 response in 1510ms.\",\n      \"confidence\": 0.8,\n      \"evidence_ids\": [\"ev-b08-log\"],\n      \"suspected_service\": \"orders\",\n      \"suspected_commit_sha\": \"b8c9d0e1f208\"\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 3522433500,
+      "load_duration": 3154200,
+      "prompt_eval_count": 1566,
+      "prompt_eval_cached_count": 1565,
+      "prompt_eval_duration": 13501000,
+      "eval_count": 313,
+      "eval_duration": 3437234000,
+      "_wall_s": 3.523
+    }
+  ]
+}

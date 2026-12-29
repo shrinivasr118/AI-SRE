@@ -1,0 +1,116 @@
+{
+  "record": {
+    "config": "4b_nothink_free",
+    "mode": "mode2",
+    "case_id": "case-04-code-07",
+    "category": "single_commit",
+    "dev_scenario_id": "code-07",
+    "repeat": 1,
+    "seed": 101,
+    "wall_s": 3.017,
+    "tokens_per_s": 96.57,
+    "steps": 2,
+    "hit_step_limit": false,
+    "valid_tool_calls": 5,
+    "total_tool_calls": 5,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": true,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "responses": [
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:19:02.0469638Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_ha9r94tq",
+            "function": {
+              "index": 0,
+              "name": "get_dependency_graph",
+              "arguments": {}
+            }
+          },
+          {
+            "id": "call_ufhode3g",
+            "function": {
+              "index": 1,
+              "name": "get_logs",
+              "arguments": {
+                "service": "inventory"
+              }
+            }
+          },
+          {
+            "id": "call_gkmxydy2",
+            "function": {
+              "index": 2,
+              "name": "query_prometheus",
+              "arguments": {
+                "query": "sum by (service) (rate(inventory_http_requests_total{status!~\"5..\"} [5m]))"
+              }
+            }
+          },
+          {
+            "id": "call_i95te0lb",
+            "function": {
+              "index": 3,
+              "name": "get_trace_summary",
+              "arguments": {
+                "service": "inventory"
+              }
+            }
+          },
+          {
+            "id": "call_8sya01uv",
+            "function": {
+              "index": 4,
+              "name": "git_log",
+              "arguments": {
+                "service": "inventory"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1341427700,
+      "load_duration": 3019600,
+      "prompt_eval_count": 592,
+      "prompt_eval_cached_count": 534,
+      "prompt_eval_duration": 23348000,
+      "eval_count": 123,
+      "eval_duration": 1242358000,
+      "_wall_s": 1.342
+    },
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:19:03.7220784Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"incident_id\": \"inc-b04\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"The 5xx errors in the inventory service are likely caused by the PostgreSQL max_connections limit being reached.\",\n      \"confidence\": 0.9,\n      \"evidence_ids\": [\"ev-b04-prom\", \"ev-b04-log\", \"ev-b04-trace\"],\n      \"suspected_service\": \"inventory\",\n      \"suspected_commit_sha\": \"d4e5f6a7b804\"\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1674498500,
+      "load_duration": 2832800,
+      "prompt_eval_count": 1542,
+      "prompt_eval_cached_count": 588,
+      "prompt_eval_duration": 215874000,
+      "eval_count": 137,
+      "eval_duration": 1450001000,
+      "_wall_s": 1.675
+    }
+  ]
+}

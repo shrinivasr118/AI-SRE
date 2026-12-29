@@ -1,0 +1,89 @@
+{
+  "case_id": "case-11-cfg-01b",
+  "incident_id": "inc-b11",
+  "category": "config",
+  "dev_scenario_id": "cfg-01",
+  "incident_description": "inventory 5xx errors jumped to 12% right after a config update at 15:40Z.",
+  "ground_truth": {
+    "culprit_commit_sha": "e1f2a3b4c511",
+    "culprit_service": "inventory",
+    "correct_evidence_ids": [
+      "ev-b11-diff",
+      "ev-b11-dep",
+      "ev-b11-log"
+    ],
+    "abstain_expected": false
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b11-prom",
+      "incident_id": "inc-b11",
+      "kind": "promql",
+      "source": "inventory_5xx",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "2fcf94bdc84be8867303aad7eadfeefe6aae19c1da8d9d010b487941820cb60b",
+      "summary": "inventory 5xx=12% starting 15:40Z; postgres latency=8ms.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b11-trace",
+      "incident_id": "inc-b11",
+      "kind": "trace_summary",
+      "source": "jaeger:inventory",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "8ca58163d5bd0203b82f12f3c07bcb5731e58523fc477c4b94c5b1a4249be524",
+      "summary": "inventory DB connect aborts at 5ms.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b11-log",
+      "incident_id": "inc-b11",
+      "kind": "log_excerpt",
+      "source": "inventory/app.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "d9028446f9b9364d47e57205a1001180693f04386be147e783632cb444058f15",
+      "summary": "psycopg.OperationalError: timeout expired (connect_timeout=0.005)",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b11-graph",
+      "incident_id": "inc-b11",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "424b571b903fac6240a6b39dec7962b9e5104b14abd910509a532c2afd364290",
+      "summary": "orders -> inventory -> postgres.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b11-dep",
+      "incident_id": "inc-b11",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "dfe003928f01df6cd9f6e12d0007559d6ca9512aea8edb1553e91e017a90ae91",
+      "summary": "15:39Z inventory deployed e1f2a3b4c511 (kind=config, prev=333344445555).",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b11-gitlog",
+      "incident_id": "inc-b11",
+      "kind": "git_log",
+      "source": "shoplab/inventory",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "289ed62220c52367397627eeaf8e145d21f9834caaebe29af3f359ece9f37104",
+      "summary": "e1f2a3b4c511 adjust env config\n333344445555 chore: lint",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b11-diff",
+      "incident_id": "inc-b11",
+      "kind": "git_diff",
+      "source": "e1f2a3b4c511",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "f04ab414f616ad16779c0bb5ed35837620a2071ecfe83737b072d9a49e54370d",
+      "summary": "- DB_CONNECT_TIMEOUT=3\n+ DB_CONNECT_TIMEOUT=0.005",
+      "untrusted": true
+    }
+  ]
+}

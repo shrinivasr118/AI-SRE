@@ -1,0 +1,46 @@
+{
+  "record": {
+    "config": "4b_nothink_free",
+    "mode": "mode1",
+    "case_id": "case-03-code-05",
+    "category": "single_commit",
+    "dev_scenario_id": "code-05",
+    "repeat": 3,
+    "seed": 303,
+    "wall_s": 2.697,
+    "tokens_per_s": 88.93,
+    "steps": 1,
+    "hit_step_limit": false,
+    "valid_tool_calls": 0,
+    "total_tool_calls": 0,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": true,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "response": {
+    "model": "qwen3:4b-q4_K_M",
+    "created_at": "2026-12-28T17:48:05.06759Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"incident_id\": \"inc-b03\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"The catalog service's cache key generation was changed, leading to cache misses and increased latency.\",\n      \"confidence\": 0.9,\n      \"evidence_ids\": [\"ev-b03-gitlog\", \"ev-b03-diff\", \"ev-b03-log\"],\n      \"suspected_service\": \"catalog\",\n      \"suspected_commit_sha\": \"c3d4e5f6a703\"\n    },\n    {\n      \"claim\": \"The change in cache key generation caused the catalog to bypass Redis and query Postgres directly, resulting in increased latency and cache miss rate.\",\n      \"confidence\": 0.8,\n      \"evidence_ids\": [\"ev-b03-trace\", \"ev-b03-prom\", \"ev-b03-graph\"],\n      \"suspected_service\": \"catalog\",\n      \"suspected_commit_sha\": \"c3d4e5f6a703\"\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2695936700,
+    "load_duration": 2594000,
+    "prompt_eval_count": 1458,
+    "prompt_eval_cached_count": 1457,
+    "prompt_eval_duration": 13374000,
+    "eval_count": 238,
+    "eval_duration": 2676114000,
+    "_wall_s": 2.697
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "record": {
+    "config": "4b_nothink_free",
+    "mode": "mode2",
+    "case_id": "case-14-infra-04",
+    "category": "infra",
+    "dev_scenario_id": "infra-04",
+    "repeat": 2,
+    "seed": 202,
+    "wall_s": 3.478,
+    "tokens_per_s": 95.8,
+    "steps": 6,
+    "hit_step_limit": false,
+    "valid_tool_calls": 5,
+    "total_tool_calls": 5,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": null,
+    "false_culprit": true,
+    "abstain_correct": false,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "responses": [
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:20:47.0328949Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_hvpwra7n",
+            "function": {
+              "index": 0,
+              "name": "get_dependency_graph",
+              "arguments": {}
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 250565900,
+      "load_duration": 2067100,
+      "prompt_eval_count": 582,
+      "prompt_eval_cached_count": 578,
+      "prompt_eval_duration": 13890000,
+      "eval_count": 17,
+      "eval_duration": 163781000,
+      "_wall_s": 0.252
+    },
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:20:47.2900493Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_m7m5e2s8",
+            "function": {
+              "index": 0,
+              "name": "get_logs",
+              "arguments": {
+                "service": "gateway"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 256346400,
+      "load_duration": 5941500,
+      "prompt_eval_count": 761,
+      "prompt_eval_cached_count": 578,
+      "prompt_eval_duration": 47265000,
+      "eval_count": 20,
+      "eval_duration": 197788000,
+      "_wall_s": 0.257
+    },
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:20:47.5456557Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_mpu0iygc",
+            "function": {
+              "index": 0,
+              "name": "get_trace_summary",
+              "arguments": {
+                "service": "gateway"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 254496100,
+      "load_duration": 5541300,
+      "prompt_eval_count": 946,
+      "prompt_eval_cached_count": 757,
+      "prompt_eval_duration": 48791000,
+      "eval_count": 20,
+      "eval_duration": 195452000,
+      "_wall_s": 0.256
+    },
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:20:47.8019082Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_nb0ps42d",
+            "function": {
+              "index": 0,
+              "name": "git_log",
+              "arguments": {
+                "service": "gateway"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 255581700,
+      "load_duration": 5966800,
+      "prompt_eval_count": 1134,
+      "prompt_eval_cached_count": 942,
+      "prompt_eval_duration": 50469000,
+      "eval_count": 19,
+      "eval_duration": 192255000,
+      "_wall_s": 0.256
+    },
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:20:48.2884119Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_kmlbvvbt",
+            "function": {
+              "index": 0,
+              "name": "query_prometheus",
+              "arguments": {
+                "query": "sum(rate(http_requests_total{job=\"gateway\"} [5m])) by (status)"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 485164600,
+      "load_duration": 2693400,
+      "prompt_eval_count": 1332,
+      "prompt_eval_cached_count": 1130,
+      "prompt_eval_duration": 64473000,
+      "eval_count": 39,
+      "eval_duration": 410142000,
+      "_wall_s": 0.486
+    },
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:20:50.2593997Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"incident_id\": \"inc-b14\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"The gateway service is experiencing memory issues leading to OOMKilled events.\",\n      \"confidence\": 0.9,\n      \"evidence_ids\": [\"ev-b14-prom\"],\n      \"suspected_service\": \"gateway\",\n      \"suspected_commit_sha\": null\n    },\n    {\n      \"claim\": \"The gateway service is encountering connection resets during traffic bursts, possibly due to resource constraints.\",\n      \"confidence\": 0.8,\n      \"evidence_ids\": [\"ev-b14-log\", \"ev-b14-trace\"],\n      \"suspected_service\": \"gateway\",\n      \"suspected_commit_sha\": null\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1969679700,
+      "load_duration": 4659700,
+      "prompt_eval_count": 1546,
+      "prompt_eval_cached_count": 1328,
+      "prompt_eval_duration": 59845000,
+      "eval_count": 178,
+      "eval_duration": 1898969000,
+      "_wall_s": 1.971
+    }
+  ]
+}

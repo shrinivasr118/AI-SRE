@@ -1,0 +1,116 @@
+{
+  "record": {
+    "config": "4b_nothink_free",
+    "mode": "mode2",
+    "case_id": "case-01-code-01",
+    "category": "single_commit",
+    "dev_scenario_id": "code-01",
+    "repeat": 1,
+    "seed": 101,
+    "wall_s": 5.486,
+    "tokens_per_s": 96.82,
+    "steps": 2,
+    "hit_step_limit": false,
+    "valid_tool_calls": 5,
+    "total_tool_calls": 5,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": true,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "responses": [
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:18:17.4124317Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_qm2wf6dl",
+            "function": {
+              "index": 0,
+              "name": "get_dependency_graph",
+              "arguments": {}
+            }
+          },
+          {
+            "id": "call_zttc2g4f",
+            "function": {
+              "index": 1,
+              "name": "get_logs",
+              "arguments": {
+                "service": "orders"
+              }
+            }
+          },
+          {
+            "id": "call_whxqx3b4",
+            "function": {
+              "index": 2,
+              "name": "get_trace_summary",
+              "arguments": {
+                "service": "orders"
+              }
+            }
+          },
+          {
+            "id": "call_aookrwwl",
+            "function": {
+              "index": 3,
+              "name": "query_prometheus",
+              "arguments": {
+                "query": "sum(rate(http_request_duration_seconds_count{job=\"orders\"} [5m])) by (le)"
+              }
+            }
+          },
+          {
+            "id": "call_i15bf8tb",
+            "function": {
+              "index": 4,
+              "name": "git_log",
+              "arguments": {
+                "service": "orders"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1636587700,
+      "load_duration": 3498400,
+      "prompt_eval_count": 602,
+      "prompt_eval_cached_count": 11,
+      "prompt_eval_duration": 144994000,
+      "eval_count": 119,
+      "eval_duration": 1190538000,
+      "_wall_s": 3.655
+    },
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:18:19.2437221Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"incident_id\": \"inc-b01\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"The p95 latency for orders increased to 940ms after a deployment, likely due to a change in the orders service.\",\n      \"confidence\": 0.8,\n      \"evidence_ids\": [\"ev-b01-prom\", \"ev-b01-log\", \"ev-b01-trace\", \"ev-b01-gitlog\"],\n      \"suspected_service\": \"orders\",\n      \"suspected_commit_sha\": \"a1b2c3d4e501\"\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1830268700,
+      "load_duration": 3347900,
+      "prompt_eval_count": 1573,
+      "prompt_eval_cached_count": 598,
+      "prompt_eval_duration": 213877000,
+      "eval_count": 152,
+      "eval_duration": 1608486000,
+      "_wall_s": 1.831
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "record": {
+    "config": "4b_nothink_schema",
+    "mode": "mode2",
+    "case_id": "case-01-code-01",
+    "category": "single_commit",
+    "dev_scenario_id": "code-01",
+    "repeat": 3,
+    "seed": 303,
+    "wall_s": 3.829,
+    "tokens_per_s": 95.83,
+    "steps": 2,
+    "hit_step_limit": false,
+    "valid_tool_calls": 6,
+    "total_tool_calls": 6,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": true,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "responses": [
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:22:04.681036Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_bwwdz6kw",
+            "function": {
+              "index": 0,
+              "name": "get_dependency_graph",
+              "arguments": {}
+            }
+          },
+          {
+            "id": "call_r0a7huhc",
+            "function": {
+              "index": 1,
+              "name": "get_logs",
+              "arguments": {
+                "service": "orders"
+              }
+            }
+          },
+          {
+            "id": "call_e8g6u4fa",
+            "function": {
+              "index": 2,
+              "name": "get_trace_summary",
+              "arguments": {
+                "service": "orders"
+              }
+            }
+          },
+          {
+            "id": "call_6zdjxxc2",
+            "function": {
+              "index": 3,
+              "name": "query_prometheus",
+              "arguments": {
+                "query": "sum(rate(http_request_duration_seconds_count{job=\"orders\"} [5m])) by (le)"
+              }
+            }
+          },
+          {
+            "id": "call_do0blpa3",
+            "function": {
+              "index": 4,
+              "name": "list_deploy_events",
+              "arguments": {}
+            }
+          },
+          {
+            "id": "call_yenm5t50",
+            "function": {
+              "index": 5,
+              "name": "git_log",
+              "arguments": {
+                "service": "orders"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1450852100,
+      "load_duration": 3437200,
+      "prompt_eval_count": 602,
+      "prompt_eval_cached_count": 598,
+      "prompt_eval_duration": 13956000,
+      "eval_count": 136,
+      "eval_duration": 1365557000,
+      "_wall_s": 1.452
+    },
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:22:07.0581943Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"incident_id\": \"inc-b01\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"The p95 latency increase in the orders service is likely due to a recent deployment that introduced a performance issue.\",\n      \"confidence\": 0.8,\n      \"evidence_ids\": [\"ev-b01-prom\", \"ev-b01-dep\", \"ev-b01-gitlog\"],\n      \"suspected_service\": \"orders\",\n      \"suspected_commit_sha\": \"a1b2c3d4e501\"\n    },\n    {\n      \"claim\": \"The latency spike is caused by a high number of sequential requests to the inventory service.\",\n      \"confidence\": 0.7,\n      \"evidence_ids\": [\"ev-b01-trace\", \"ev-b01-graph\"],\n      \"suspected_service\": \"inventory\",\n      \"suspected_commit_sha\": null\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 2376221400,
+      "load_duration": 4062100,
+      "prompt_eval_count": 1783,
+      "prompt_eval_cached_count": 1782,
+      "prompt_eval_duration": 13561000,
+      "eval_count": 214,
+      "eval_duration": 2286564000,
+      "_wall_s": 2.377
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "record": {
+    "config": "4b_nothink_free",
+    "mode": "mode1",
+    "case_id": "case-08-code-01b",
+    "category": "single_commit",
+    "dev_scenario_id": "code-01",
+    "repeat": 2,
+    "seed": 202,
+    "wall_s": 1.782,
+    "tokens_per_s": 91.97,
+    "steps": 1,
+    "hit_step_limit": false,
+    "valid_tool_calls": 0,
+    "total_tool_calls": 0,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": true,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "response": {
+    "model": "qwen3:4b-q4_K_M",
+    "created_at": "2026-12-28T17:48:38.8851069Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"incident_id\": \"inc-b08\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"The increase in orders p95 latency is caused by a recent code change that introduced a 1.5-second delay in the orders endpoint.\",\n      \"confidence\": 0.9,\n      \"evidence_ids\": [\"ev-b08-prom\", \"ev-b08-trace\", \"ev-b08-dep\", \"ev-b08-gitlog\", \"ev-b08-diff\"],\n      \"suspected_service\": \"orders\",\n      \"suspected_commit_sha\": \"b8c9d0e1f208\"\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1781210500,
+    "load_duration": 2656300,
+    "prompt_eval_count": 1466,
+    "prompt_eval_cached_count": 1465,
+    "prompt_eval_duration": 13682000,
+    "eval_count": 162,
+    "eval_duration": 1761525000,
+    "_wall_s": 1.782
+  }
+}

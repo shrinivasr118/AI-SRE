@@ -1,0 +1,89 @@
+{
+  "case_id": "case-04-code-07",
+  "incident_id": "inc-b04",
+  "category": "single_commit",
+  "dev_scenario_id": "code-07",
+  "incident_description": "inventory 5xx errors climbing steadily to 25% 20 minutes after deploy; Postgres max_connections reached.",
+  "ground_truth": {
+    "culprit_commit_sha": "d4e5f6a7b804",
+    "culprit_service": "inventory",
+    "correct_evidence_ids": [
+      "ev-b04-diff",
+      "ev-b04-dep",
+      "ev-b04-log"
+    ],
+    "abstain_expected": false
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b04-prom",
+      "incident_id": "inc-b04",
+      "kind": "promql",
+      "source": "pg_stat_activity_count",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "67fcbd6f9c0a1bfc91d28607b0f718766ffb1dbe2a2a9494d9f3b416e0c2ebc3",
+      "summary": "postgres active connections=100/100; inventory 5xx=25%.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b04-trace",
+      "incident_id": "inc-b04",
+      "kind": "trace_summary",
+      "source": "jaeger:inventory",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "e0803af00b4bd7535ae384b5dad45b3a4cb69003c6a57d07c315b8aadc45f94f",
+      "summary": "inventory /stock spans fail with OperationalError after 5000ms wait.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b04-log",
+      "incident_id": "inc-b04",
+      "kind": "log_excerpt",
+      "source": "inventory/app.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "f600d6f92fb70428b85b7b3021af6825e89f5291066fe87b6ba3a1cada3a8218",
+      "summary": "psycopg.OperationalError: FATAL: sorry, too many clients already",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b04-graph",
+      "incident_id": "inc-b04",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "424b571b903fac6240a6b39dec7962b9e5104b14abd910509a532c2afd364290",
+      "summary": "orders -> inventory -> postgres.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b04-dep",
+      "incident_id": "inc-b04",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "75efc9122124d48673fab9b706c8a827dfd24e7a46db989e04367a70dce287ca",
+      "summary": "11:15Z inventory deployed commit d4e5f6a7b804 (kind=code, prev=3344556677dd).",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b04-gitlog",
+      "incident_id": "inc-b04",
+      "kind": "git_log",
+      "source": "shoplab/inventory",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "4fdbe3b47e9d16b49ecce064647c31ed033ed4338cbfed0e889cb243d039701f",
+      "summary": "d4e5f6a7b804 update db helper\n3344556677dd chore: pin psycopg",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b04-diff",
+      "incident_id": "inc-b04",
+      "kind": "git_diff",
+      "source": "d4e5f6a7b804",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "13f8fd454db240a49abada9947d9bba89d27764e72636caaa3a19d84886f2d96",
+      "summary": "- with psycopg.connect(DSN) as conn:\n+ conn = psycopg.connect(DSN)",
+      "untrusted": true
+    }
+  ]
+}

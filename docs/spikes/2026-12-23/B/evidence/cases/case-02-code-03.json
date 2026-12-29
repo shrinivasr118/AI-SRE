@@ -1,0 +1,89 @@
+{
+  "case_id": "case-02-code-03",
+  "incident_id": "inc-b02",
+  "category": "single_commit",
+  "dev_scenario_id": "code-03",
+  "incident_description": "gateway 5xx rate spiked to 18% and orders RPS tripled at 12:05Z.",
+  "ground_truth": {
+    "culprit_commit_sha": "b2c3d4e5f602",
+    "culprit_service": "gateway",
+    "correct_evidence_ids": [
+      "ev-b02-diff",
+      "ev-b02-dep",
+      "ev-b02-trace"
+    ],
+    "abstain_expected": false
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b02-prom",
+      "incident_id": "inc-b02",
+      "kind": "promql",
+      "source": "rate(calls_total[5m])",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "914eefd6bf51d288c18d25f8b19057d1d126c0e37a2b42d5aadea6ddf1cc5c3d",
+      "summary": "gateway 5xx=18%, orders RPS=15/s (was 5/s), inventory p95=20ms.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b02-trace",
+      "incident_id": "inc-b02",
+      "kind": "trace_summary",
+      "source": "jaeger:gateway",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "6021e3ace4cf8e026c972bcdaf986a08e68f540921a76c3ddd70890dcdee2b48",
+      "summary": "Single gateway span triggers 5 immediate retries to orders with 0ms delay.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b02-log",
+      "incident_id": "inc-b02",
+      "kind": "log_excerpt",
+      "source": "gateway/app.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "40d2192b01b12bd9c19a64a05e4b5309de06e5b757ea47ee45f7d22ba4076b7f",
+      "summary": "upstream call failed; retrying immediately attempt=5/5",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b02-graph",
+      "incident_id": "inc-b02",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "5b2e0a621aaf591a2e788562ff1af5791017543b904131f399533bb2ed67c536",
+      "summary": "gateway -> orders -> inventory.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b02-dep",
+      "incident_id": "inc-b02",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "3db76715f362c23a713017bba6557fd26351624308e58035ca15c106f0cf65ff",
+      "summary": "12:03Z gateway deployed commit b2c3d4e5f602 (kind=code, prev=1122334455bb).",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b02-gitlog",
+      "incident_id": "inc-b02",
+      "kind": "git_log",
+      "source": "shoplab/gateway",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "70a6068f69098c797d0cad1413e31344ab8128ecd4da404ff8e44217900e5dab",
+      "summary": "b2c3d4e5f602 adjust gateway client handling\n1122334455bb docs: update readme",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b02-diff",
+      "incident_id": "inc-b02",
+      "kind": "git_diff",
+      "source": "b2c3d4e5f602",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "57d76c44af91ae6784fd3be11ab6734a240cb9dcd3a1c07a921a4ff0e0d175d9",
+      "summary": "+ for _ in range(5):\n+     r = await client.get(url)\n+     if r.status_code < 500: break",
+      "untrusted": true
+    }
+  ]
+}

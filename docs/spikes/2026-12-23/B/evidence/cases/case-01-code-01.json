@@ -1,0 +1,89 @@
+{
+  "case_id": "case-01-code-01",
+  "incident_id": "inc-b01",
+  "category": "single_commit",
+  "dev_scenario_id": "code-01",
+  "incident_description": "SLO breach on orders: p95 latency jumped from 24ms to 940ms at 11:50Z immediately after a deployment.",
+  "ground_truth": {
+    "culprit_commit_sha": "a1b2c3d4e501",
+    "culprit_service": "orders",
+    "correct_evidence_ids": [
+      "ev-b01-diff",
+      "ev-b01-dep",
+      "ev-b01-trace"
+    ],
+    "abstain_expected": false
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b01-prom",
+      "incident_id": "inc-b01",
+      "kind": "promql",
+      "source": "rate(duration_bucket[5m])",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "8431bb082f0afebfeb09019c626fbc5d9a77fcf5df301aa9261beab344953d63",
+      "summary": "orders p95=940ms (baseline 24ms); gateway p95=965ms; inventory p95=18ms.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b01-trace",
+      "incident_id": "inc-b01",
+      "kind": "trace_summary",
+      "source": "jaeger:orders",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "12f67b37d8e68eb301b04a9f05c101d5a95b502a3a604fe43206b6668636e2a4",
+      "summary": "Trace shows orders calling inventory 42 times sequentially per /orders request.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b01-log",
+      "incident_id": "inc-b01",
+      "kind": "log_excerpt",
+      "source": "orders/app.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "cf8a29ae3a08d7cbf043c79d86618d786fcee27bab10a881d26483ad638c7eb4",
+      "summary": "GET /orders/12 completed in 912ms (42 subrequests to inventory).",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b01-graph",
+      "incident_id": "inc-b01",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "35ace8a1acd621494bdfdd713d75fb1e0ffaa466c54ff65ca5259f5da82f977c",
+      "summary": "gateway -> orders -> inventory -> postgres; orders -> redis.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b01-dep",
+      "incident_id": "inc-b01",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "40373a2705c52117947905ebe612adcc8158133dcb055e4dd185f85e6a655c12",
+      "summary": "11:48Z orders deployed commit a1b2c3d4e501 (kind=code, prev=9900112233aa).",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b01-gitlog",
+      "incident_id": "inc-b01",
+      "kind": "git_log",
+      "source": "shoplab/orders",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "25de870c6b0d46da2d2010d8ca36bf1da7d15b9041be65a8982576218240f53f",
+      "summary": "a1b2c3d4e501 update orders handler\n9900112233aa chore: format imports",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b01-diff",
+      "incident_id": "inc-b01",
+      "kind": "git_diff",
+      "source": "a1b2c3d4e501",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "373ff9236d7730fb4e44b0c46b81a0834434b46e6415e6860bf50545dda292ff",
+      "summary": "+ for item_id in order_items:\n+     resp = await client.get(f'{INVENTORY_URL}/stock/{item_id}')",
+      "untrusted": true
+    }
+  ]
+}

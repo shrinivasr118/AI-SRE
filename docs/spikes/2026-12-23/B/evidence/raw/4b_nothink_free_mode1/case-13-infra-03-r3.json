@@ -1,0 +1,46 @@
+{
+  "record": {
+    "config": "4b_nothink_free",
+    "mode": "mode1",
+    "case_id": "case-13-infra-03",
+    "category": "infra",
+    "dev_scenario_id": "infra-03",
+    "repeat": 3,
+    "seed": 303,
+    "wall_s": 2.977,
+    "tokens_per_s": 93.71,
+    "steps": 1,
+    "hit_step_limit": false,
+    "valid_tool_calls": 0,
+    "total_tool_calls": 0,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": null,
+    "false_culprit": true,
+    "abstain_correct": false,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "response": {
+    "model": "qwen3:4b-q4_K_M",
+    "created_at": "2026-12-28T17:49:14.0618618Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"incident_id\": \"inc-b13\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"Replica-2 is experiencing CPU throttling, leading to increased latency.\",\n      \"confidence\": 0.8,\n      \"evidence_ids\": [\"ev-b13-prom\"],\n      \"suspected_service\": \"orders\",\n      \"suspected_commit_sha\": \"555566667777\"\n    },\n    {\n      \"claim\": \"Slow spans are originating exclusively on replica-2, indicating a specific issue with that instance.\",\n      \"confidence\": 0.7,\n      \"evidence_ids\": [\"ev-b13-trace\"],\n      \"suspected_service\": \"orders\",\n      \"suspected_commit_sha\": \"555566667777\"\n    },\n    {\n      \"claim\": \"The log excerpts indicate that replica-2 is experiencing slow responses, while replica-1 is healthy.\",\n      \"confidence\": 0.6,\n      \"evidence_ids\": [\"ev-b13-log\"],\n      \"suspected_service\": \"orders\",\n      \"suspected_commit_sha\": \"555566667777\"\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2976561700,
+    "load_duration": 3123100,
+    "prompt_eval_count": 1236,
+    "prompt_eval_cached_count": 1235,
+    "prompt_eval_duration": 13913000,
+    "eval_count": 277,
+    "eval_duration": 2955775000,
+    "_wall_s": 2.977
+  }
+}

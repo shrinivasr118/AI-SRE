@@ -1,0 +1,116 @@
+{
+  "record": {
+    "config": "4b_nothink_schema",
+    "mode": "mode2",
+    "case_id": "case-16-decoy-02b",
+    "category": "decoy",
+    "dev_scenario_id": "decoy-02",
+    "repeat": 3,
+    "seed": 303,
+    "wall_s": 2.811,
+    "tokens_per_s": 96.23,
+    "steps": 2,
+    "hit_step_limit": false,
+    "valid_tool_calls": 5,
+    "total_tool_calls": 5,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": null,
+    "false_culprit": true,
+    "abstain_correct": false,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "responses": [
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:24:46.4239732Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_seivmv0r",
+            "function": {
+              "index": 0,
+              "name": "get_dependency_graph",
+              "arguments": {}
+            }
+          },
+          {
+            "id": "call_etf37n1l",
+            "function": {
+              "index": 1,
+              "name": "get_logs",
+              "arguments": {
+                "service": "orders"
+              }
+            }
+          },
+          {
+            "id": "call_xsv8887z",
+            "function": {
+              "index": 2,
+              "name": "get_trace_summary",
+              "arguments": {
+                "service": "orders"
+              }
+            }
+          },
+          {
+            "id": "call_7akkjpw8",
+            "function": {
+              "index": 3,
+              "name": "query_prometheus",
+              "arguments": {
+                "query": "sum(rate(http_request_duration_seconds_count{job=\"orders\"} [5m])) by (le)"
+              }
+            }
+          },
+          {
+            "id": "call_jx4un5bd",
+            "function": {
+              "index": 4,
+              "name": "git_log",
+              "arguments": {
+                "service": "orders"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1286515200,
+      "load_duration": 2616300,
+      "prompt_eval_count": 592,
+      "prompt_eval_cached_count": 591,
+      "prompt_eval_duration": 12764000,
+      "eval_count": 119,
+      "eval_duration": 1201086000,
+      "_wall_s": 1.287
+    },
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:24:47.947877Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"incident_id\": \"inc-b16\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"Orders service latency spiked due to increased request rate and CPU contention.\",\n      \"confidence\": 0.9,\n      \"evidence_ids\": [\"ev-b16-prom\", \"ev-b16-trace\"],\n      \"suspected_service\": \"orders\",\n      \"suspected_commit_sha\": \"a3b4c5d6e716\"\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1523903800,
+      "load_duration": 2954500,
+      "prompt_eval_count": 1519,
+      "prompt_eval_cached_count": 588,
+      "prompt_eval_duration": 212215000,
+      "eval_count": 122,
+      "eval_duration": 1303318000,
+      "_wall_s": 1.524
+    }
+  ]
+}

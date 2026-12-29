@@ -1,0 +1,46 @@
+{
+  "record": {
+    "config": "4b_nothink_schema",
+    "mode": "mode1",
+    "case_id": "case-07-decoy-04",
+    "category": "single_commit",
+    "dev_scenario_id": "decoy-04",
+    "repeat": 1,
+    "seed": 101,
+    "wall_s": 3.53,
+    "tokens_per_s": 92.01,
+    "steps": 1,
+    "hit_step_limit": false,
+    "valid_tool_calls": 0,
+    "total_tool_calls": 0,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": true,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "response": {
+    "model": "qwen3:4b-q4_K_M",
+    "created_at": "2026-12-28T17:50:43.5449227Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"incident_id\": \"inc-b07\",\n  \"abstain\": false,\n  \"hypotheses\": [\n    {\n      \"claim\": \"A KeyError in the refund_handler() function is causing 15% of payments requests to fail with 5xx errors.\",\n      \"confidence\": 0.95,\n      \"evidence_ids\": [\"ev-b07-log\", \"ev-b07-trace\", \"ev-b07-prom\"],\n      \"suspected_service\": \"payments\",\n      \"suspected_commit_sha\": \"a7b8c9d0e107\"\n    },\n    {\n      \"claim\": \"The error is caused by a change in the payments service that removed the default 'currency' value in the refund path.\",\n      \"confidence\": 0.85,\n      \"evidence_ids\": [\"ev-b07-gitlog\", \"ev-b07-diff\"],\n      \"suspected_service\": \"payments\",\n      \"suspected_commit_sha\": \"a7b8c9d0e107\"\n    },\n    {\n      \"claim\": \"The error is being triggered by the dependency graph gateway -> orders -> payments.\",\n      \"confidence\": 0.75,\n      \"evidence_ids\": [\"ev-b07-graph\"],\n      \"suspected_service\": \"payments\",\n      \"suspected_commit_sha\": \"a7b8c9d0e107\"\n    }\n  ],\n  \"abstain_reason\": null\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 3528729600,
+    "load_duration": 3173700,
+    "prompt_eval_count": 1424,
+    "prompt_eval_cached_count": 1423,
+    "prompt_eval_duration": 14362000,
+    "eval_count": 314,
+    "eval_duration": 3412570000,
+    "_wall_s": 3.53
+  }
+}

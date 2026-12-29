@@ -1,0 +1,46 @@
+{
+  "record": {
+    "config": "4b_nothink_schema",
+    "mode": "mode1",
+    "case_id": "case-04-code-07",
+    "category": "single_commit",
+    "dev_scenario_id": "code-07",
+    "repeat": 1,
+    "seed": 101,
+    "wall_s": 2.91,
+    "tokens_per_s": 92.21,
+    "steps": 1,
+    "hit_step_limit": false,
+    "valid_tool_calls": 0,
+    "total_tool_calls": 0,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": true,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "response": {
+    "model": "qwen3:4b-q4_K_M",
+    "created_at": "2026-12-28T17:50:20.705797Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"incident_id\": \"inc-b04\",\n  \"abstain\": false,\n  \"hypotheses\": [\n    {\n      \"claim\": \"The deploy of inventory caused the Postgres max_connections limit to be reached, leading to 5xx errors.\",\n      \"confidence\": 0.9,\n      \"evidence_ids\": [\"ev-b04-prom\", \"ev-b04-log\", \"ev-b04-dep\", \"ev-b04-gitlog\", \"ev-b04-diff\"],\n      \"suspected_service\": \"inventory\",\n      \"suspected_commit_sha\": \"d4e5f6a7b804\"\n    },\n    {\n      \"claim\": \"The change in the inventory code to use psycopg.connect without a context manager may have increased the number of open connections to Postgres.\",\n      \"confidence\": 0.8,\n      \"evidence_ids\": [\"ev-b04-log\", \"ev-b04-diff\", \"ev-b04-gitlog\"],\n      \"suspected_service\": \"inventory\",\n      \"suspected_commit_sha\": \"d4e5f6a7b804\"\n    }\n  ],\n  \"abstain_reason\": null\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2908775200,
+    "load_duration": 2091500,
+    "prompt_eval_count": 1453,
+    "prompt_eval_cached_count": 1452,
+    "prompt_eval_duration": 13643000,
+    "eval_count": 257,
+    "eval_duration": 2787084000,
+    "_wall_s": 2.91
+  }
+}

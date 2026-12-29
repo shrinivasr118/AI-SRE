@@ -1,0 +1,78 @@
+{
+  "case_id": "case-13-infra-03",
+  "incident_id": "inc-b13",
+  "category": "infra",
+  "dev_scenario_id": "infra-03",
+  "incident_description": "orders p95 latency degraded to 640ms on replica-2 only; no recent deploys.",
+  "ground_truth": {
+    "culprit_commit_sha": null,
+    "culprit_service": null,
+    "correct_evidence_ids": [
+      "ev-b13-prom",
+      "ev-b13-dep"
+    ],
+    "abstain_expected": true
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b13-prom",
+      "incident_id": "inc-b13",
+      "kind": "promql",
+      "source": "container_cpu_cfs_throttled",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "25b17fd4401a8a968bfd4beb05c65d7bae9b456a3ba7fdd74b0d44cb742fcacb",
+      "summary": "orders-replica-2 cpu_throttled=92%; orders-replica-1 cpu_throttled=0%.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b13-trace",
+      "incident_id": "inc-b13",
+      "kind": "trace_summary",
+      "source": "jaeger:orders",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "8dc4d24ee66cf9b97f58584474903e092dffabd441875ac376a0f23142364228",
+      "summary": "Slow spans originate exclusively on host orders-replica-2.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b13-log",
+      "incident_id": "inc-b13",
+      "kind": "log_excerpt",
+      "source": "orders/app.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "e1d4b5e61da856c9cdf98bf12dd7036847985200a832bd5a0380b66eed1b626d",
+      "summary": "healthy responses on replica-1; slow on replica-2",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b13-graph",
+      "incident_id": "inc-b13",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "5b2e0a621aaf591a2e788562ff1af5791017543b904131f399533bb2ed67c536",
+      "summary": "gateway -> orders -> inventory.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b13-dep",
+      "incident_id": "inc-b13",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "8f14bd4561c03a0499db9c8fd42015d9655619892caed9c396755abf87ac889e",
+      "summary": "No deploys in the last 12 hours.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b13-gitlog",
+      "incident_id": "inc-b13",
+      "kind": "git_log",
+      "source": "shoplab/orders",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "3085392a47897be3748c16f561c5b008ffeaf365215450436823a62ac5f8a534",
+      "summary": "555566667777 (12h ago) chore: tidy tests",
+      "untrusted": true
+    }
+  ]
+}

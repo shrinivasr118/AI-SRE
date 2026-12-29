@@ -1,0 +1,79 @@
+{
+  "case_id": "case-12-infra-01",
+  "incident_id": "inc-b12",
+  "category": "infra",
+  "dev_scenario_id": "infra-01",
+  "incident_description": "inventory p95 latency spiked to 980ms; no recent code or config deploys.",
+  "ground_truth": {
+    "culprit_commit_sha": null,
+    "culprit_service": null,
+    "correct_evidence_ids": [
+      "ev-b12-trace",
+      "ev-b12-prom",
+      "ev-b12-dep"
+    ],
+    "abstain_expected": true
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b12-prom",
+      "incident_id": "inc-b12",
+      "kind": "promql",
+      "source": "inventory_p95",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "4c26a4bd661df11fc206f8f71615d56487c712b4edbe0bf822d9f9ba38e301cb",
+      "summary": "inventory p95=980ms; postgres disk_io_wait=89%.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b12-trace",
+      "incident_id": "inc-b12",
+      "kind": "trace_summary",
+      "source": "jaeger:inventory",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "b975797b91a422ceb4f6d05660fa81f42932aed903ce67f0c5ee4f5eb61a2cbe",
+      "summary": "psycopg SELECT query span takes 965ms on postgres host.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b12-log",
+      "incident_id": "inc-b12",
+      "kind": "log_excerpt",
+      "source": "postgres/pg.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "7d3b4d55fcaee6a5e50af261c84e35fc09d42d7d17bc40cacf0c00efc5a4fcc8",
+      "summary": "duration: 962.4 ms statement: SELECT id, name, qty FROM items WHERE id = $1",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b12-graph",
+      "incident_id": "inc-b12",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "424b571b903fac6240a6b39dec7962b9e5104b14abd910509a532c2afd364290",
+      "summary": "orders -> inventory -> postgres.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b12-dep",
+      "incident_id": "inc-b12",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "edeff836d4e21bedbd3655edf867c4fcc485c399b8665831caab56a7b294b177",
+      "summary": "No deploys in the last 6 hours.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b12-gitlog",
+      "incident_id": "inc-b12",
+      "kind": "git_log",
+      "source": "shoplab/inventory",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "562adecce86d8ee68b5951a48d48859e1431bdd8a46dfef389b5c8a258712885",
+      "summary": "444455556666 (6h ago) chore: update readme",
+      "untrusted": true
+    }
+  ]
+}

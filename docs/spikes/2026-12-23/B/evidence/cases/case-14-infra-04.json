@@ -1,0 +1,79 @@
+{
+  "case_id": "case-14-infra-04",
+  "incident_id": "inc-b14",
+  "category": "infra",
+  "dev_scenario_id": "infra-04",
+  "incident_description": "gateway intermittent 502/connection reset during traffic burst; container restarting.",
+  "ground_truth": {
+    "culprit_commit_sha": null,
+    "culprit_service": null,
+    "correct_evidence_ids": [
+      "ev-b14-log",
+      "ev-b14-prom",
+      "ev-b14-dep"
+    ],
+    "abstain_expected": true
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b14-prom",
+      "incident_id": "inc-b14",
+      "kind": "promql",
+      "source": "container_memory_working_set_bytes",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "725996d29b73405cd4551736b9cec5ac1e8c1a7ad064b9880f8509b460973296",
+      "summary": "gateway memory hit 192MiB limit; oom_kill_count=3.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b14-trace",
+      "incident_id": "inc-b14",
+      "kind": "trace_summary",
+      "source": "jaeger:gateway",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "4a92163b4366b52e9e9ea7e31a87e2d1513adf5ac1bc14ef65542e46946b2c1d",
+      "summary": "Missing spans during 12s container restart windows.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b14-log",
+      "incident_id": "inc-b14",
+      "kind": "log_excerpt",
+      "source": "docker/events",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "dda6be56b3252fcf12c8acc658fb9f2790b0085be8273cabc5fe5f8d2b85baee",
+      "summary": "container shoplab-gateway-1 exited with code 137 (OOMKilled)",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b14-graph",
+      "incident_id": "inc-b14",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "5b2e0a621aaf591a2e788562ff1af5791017543b904131f399533bb2ed67c536",
+      "summary": "gateway -> orders -> inventory.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b14-dep",
+      "incident_id": "inc-b14",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "195d023f955ffd9666d4fee811495d9575b88dd5f141c7598932c179ef9a6555",
+      "summary": "No deploys in the last 24 hours.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b14-gitlog",
+      "incident_id": "inc-b14",
+      "kind": "git_log",
+      "source": "shoplab/gateway",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "f614297406a8184f0334ccb02706aaeaab2560a6101da083e2401b566c171d51",
+      "summary": "666677778888 (1d ago) chore: update comments",
+      "untrusted": true
+    }
+  ]
+}

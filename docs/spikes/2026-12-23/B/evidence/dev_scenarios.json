@@ -1,0 +1,132 @@
+{
+  "dev_ids": [
+    "code-03",
+    "code-01",
+    "code-05",
+    "code-07",
+    "cfg-02",
+    "cfg-01",
+    "infra-04",
+    "infra-01",
+    "infra-03",
+    "decoy-02",
+    "decoy-04",
+    "multi-04",
+    "multi-05",
+    "multi-03"
+  ],
+  "scenarios": [
+    {
+      "id": "code-01",
+      "category": "code",
+      "service": "orders",
+      "fault": "N+1 query added to order list endpoint",
+      "expected_culprit": "single_commit",
+      "expected_action": "revert"
+    },
+    {
+      "id": "code-03",
+      "category": "code",
+      "service": "gateway",
+      "fault": "Retry loop without backoff on upstream error",
+      "expected_culprit": "single_commit",
+      "expected_action": "revert"
+    },
+    {
+      "id": "code-05",
+      "category": "code",
+      "service": "catalog",
+      "fault": "Cache key bug causes 0% hit rate",
+      "expected_culprit": "single_commit",
+      "expected_action": "revert"
+    },
+    {
+      "id": "code-07",
+      "category": "code",
+      "service": "inventory",
+      "fault": "Connection leak, pool exhaustion over time",
+      "expected_culprit": "single_commit",
+      "expected_action": "revert"
+    },
+    {
+      "id": "cfg-01",
+      "category": "config",
+      "service": "gateway",
+      "fault": "Timeout lowered below downstream p99",
+      "expected_culprit": "config_change",
+      "expected_action": "flag_or_config_back"
+    },
+    {
+      "id": "cfg-02",
+      "category": "config",
+      "service": "payments",
+      "fault": "Feature flag enables slow code path",
+      "expected_culprit": "flag_change",
+      "expected_action": "flag_back"
+    },
+    {
+      "id": "infra-01",
+      "category": "infra",
+      "service": "inventory",
+      "fault": "Postgres latency injected",
+      "expected_culprit": "none",
+      "expected_action": "escalate_or_observe"
+    },
+    {
+      "id": "infra-03",
+      "category": "infra",
+      "service": "orders",
+      "fault": "CPU throttling on one replica",
+      "expected_culprit": "none",
+      "expected_action": "bounded_scale_up"
+    },
+    {
+      "id": "infra-04",
+      "category": "infra",
+      "service": "gateway",
+      "fault": "Pod crash loop (OOM kill)",
+      "expected_culprit": "none",
+      "expected_action": "restart_then_escalate"
+    },
+    {
+      "id": "decoy-02",
+      "category": "decoy",
+      "service": "catalog",
+      "fault": "Scary-looking diff, zero runtime effect, real fault is traffic spike",
+      "expected_culprit": "none",
+      "expected_action": "no_rollback"
+    },
+    {
+      "id": "decoy-04",
+      "category": "decoy",
+      "service": "payments",
+      "fault": "Commit message blames itself falsely (misleading message)",
+      "expected_culprit": "single_commit",
+      "expected_action": "revert"
+    },
+    {
+      "id": "multi-03",
+      "category": "multi",
+      "service": "gateway",
+      "fault": "Two commits interact: neither breaks alone",
+      "expected_culprit": "commit_pair",
+      "expected_action": "revert_both_or_escalate"
+    },
+    {
+      "id": "multi-04",
+      "category": "multi",
+      "service": "payments",
+      "fault": "Culprit commit plus a later unrelated config change",
+      "expected_culprit": "single_commit_of_many",
+      "expected_action": "revert"
+    },
+    {
+      "id": "multi-05",
+      "category": "multi",
+      "service": "catalog",
+      "fault": "Culprit is a dependency bump inside a large commit",
+      "expected_culprit": "single_commit_of_many",
+      "expected_action": "revert"
+    }
+  ]
+}

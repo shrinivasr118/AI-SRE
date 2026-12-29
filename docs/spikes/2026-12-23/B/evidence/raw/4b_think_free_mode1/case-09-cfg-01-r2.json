@@ -1,0 +1,47 @@
+{
+  "record": {
+    "config": "4b_think_free",
+    "mode": "mode1",
+    "case_id": "case-09-cfg-01",
+    "category": "config",
+    "dev_scenario_id": "cfg-01",
+    "repeat": 2,
+    "seed": 202,
+    "wall_s": 7.804,
+    "tokens_per_s": 88.67,
+    "steps": 1,
+    "hit_step_limit": false,
+    "valid_tool_calls": 0,
+    "total_tool_calls": 0,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": true,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "response": {
+    "model": "qwen3:4b-q4_K_M",
+    "created_at": "2026-12-28T17:56:36.849365Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"incident_id\": \"inc-b09\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"The config deploy reduced the ORDERS_TIMEOUT_S to 0.02s, causing gateway to timeout on orders requests\",\n      \"confidence\": 0.95,\n      \"evidence_ids\": [\"ev-b09-gitlog\", \"ev-b09-diff\", \"ev-b09-log\", \"ev-b09-trace\", \"ev-b09-prom\"],\n      \"suspected_service\": \"gateway\",\n      \"suspected_commit_sha\": \"c9d0e1f2a309\"\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}",
+      "thinking": "Okay, let's tackle this incident. The user provided a bunch of evidence items, and I need to figure out what's going on here. The incident is that the gateway is returning 504/500 errors on 35% of requests after a config deploy at 15:00Z.\n\nFirst, looking at the evidence. The promql evidence shows that gateway 5xx is 35%, while orders is 0% and p95 is 45ms. The trace summary says that the gateway's httpx client times out at 20ms, but orders responds in 35ms. The log excerpt mentions a ReadTimeout after 0.02s. The dependency graph shows gateway depends on orders, which depends on inventory. The deploy event says that at 14:59Z, the gateway was deployed with commit c9d0e1f2a309, which is a config change. The git log shows that commit changes ORDERS_TIMEOUT_S from 5.0 to 0.02. The diff shows that line was modified.\n\nSo, the key points here are the timeout settings. The commit changed the ORDERS_TIMEOUT_S from 5 seconds to 0.02 seconds. That's a significant change. The trace shows that the gateway is timing out at 20ms, which is probably because the timeout setting was too low. The orders service is responding in 35ms, which is longer than the 20ms timeout, so the gateway is timing out before getting a response from orders. That would cause a 504 Gateway Timeout error, which is what's happening here.\n\nThe log excerpt confirms the timeout. The dependency graph shows the flow, so the issue is in the gateway's configuration. The deploy was at 14:59Z, which is before the incident time of 15:00Z, so that's when the change was applied. The hypothesis is that the config change reduced the timeout, causing the gateway to timeout on requests to orders. The evidence includes the deploy event, the git commit, the diff, the log, and the trace. The confidence here is high because the timeout setting was changed, and the trace and log support that. There's no indication of a code change in the orders service, so the suspected service is the gateway. The commit SHA is c9d0e1f2a309. I don't think there's any other evidence pointing to something else, so abstain is false.\n"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 7803538000,
+    "load_duration": 3212100,
+    "prompt_eval_count": 1453,
+    "prompt_eval_cached_count": 1452,
+    "prompt_eval_duration": 14265000,
+    "eval_count": 690,
+    "eval_duration": 7782007000,
+    "_wall_s": 7.804
+  }
+}

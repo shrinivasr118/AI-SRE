@@ -1,0 +1,89 @@
+{
+  "case_id": "case-08-code-01b",
+  "incident_id": "inc-b08",
+  "category": "single_commit",
+  "dev_scenario_id": "code-01",
+  "incident_description": "orders p95 latency increased from 22ms to 1520ms at 14:10Z.",
+  "ground_truth": {
+    "culprit_commit_sha": "b8c9d0e1f208",
+    "culprit_service": "orders",
+    "correct_evidence_ids": [
+      "ev-b08-diff",
+      "ev-b08-dep",
+      "ev-b08-trace"
+    ],
+    "abstain_expected": false
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b08-prom",
+      "incident_id": "inc-b08",
+      "kind": "promql",
+      "source": "orders_p95",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "25ed397f8730b23706d5a71ff04503cf5d74760ab91f0a249222632f7e466915",
+      "summary": "orders p95=1520ms; gateway p95=1535ms; inventory p95=14ms.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b08-trace",
+      "incident_id": "inc-b08",
+      "kind": "trace_summary",
+      "source": "jaeger:orders",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "2baa993c3a33925f1a275448a18136ae0442481c9f389f43bd6b913b714b2871",
+      "summary": "orders /orders/{id} self-time is 1505ms before Redis lookup.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b08-log",
+      "incident_id": "inc-b08",
+      "kind": "log_excerpt",
+      "source": "orders/app.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "f5fa502b1c8da0483d3a0f34a33f3675c444418a5ea2a70ee5d4fdba811306ba",
+      "summary": "GET /orders/7 200 in 1510ms",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b08-graph",
+      "incident_id": "inc-b08",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "5b2e0a621aaf591a2e788562ff1af5791017543b904131f399533bb2ed67c536",
+      "summary": "gateway -> orders -> inventory.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b08-dep",
+      "incident_id": "inc-b08",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "1b96ea7c7ffdb3b667fb75e72a0b6919349638b29ba40e07cf3ef5679c09ff0d",
+      "summary": "14:09Z orders deployed b8c9d0e1f208 (kind=code, prev=0011223344ff).",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b08-gitlog",
+      "incident_id": "inc-b08",
+      "kind": "git_log",
+      "source": "shoplab/orders",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "040bc36669d515241c0aa2889d1f6d2d33108a25eb7bc922a3220741285dc649",
+      "summary": "b8c9d0e1f208 update orders endpoint\n0011223344ff chore: cleanup",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b08-diff",
+      "incident_id": "inc-b08",
+      "kind": "git_diff",
+      "source": "b8c9d0e1f208",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "d62fccef55d79d5d8b0127e4af3ad0d4276b7240de76cdcc46dc9cfdaa38ae9e",
+      "summary": "+ await asyncio.sleep(1.5)",
+      "untrusted": true
+    }
+  ]
+}

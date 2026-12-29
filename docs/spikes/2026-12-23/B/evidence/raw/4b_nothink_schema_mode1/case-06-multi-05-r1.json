@@ -1,0 +1,46 @@
+{
+  "record": {
+    "config": "4b_nothink_schema",
+    "mode": "mode1",
+    "case_id": "case-06-multi-05",
+    "category": "single_commit",
+    "dev_scenario_id": "multi-05",
+    "repeat": 1,
+    "seed": 101,
+    "wall_s": 2.824,
+    "tokens_per_s": 92.04,
+    "steps": 1,
+    "hit_step_limit": false,
+    "valid_tool_calls": 0,
+    "total_tool_calls": 0,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": true,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "response": {
+    "model": "qwen3:4b-q4_K_M",
+    "created_at": "2026-12-28T17:50:36.5783082Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"incident_id\": \"inc-b06\",\n  \"abstain\": false,\n  \"hypotheses\": [\n    {\n      \"claim\": \"The 5xx error rate in catalog increased due to a change in the orjson library version.\",\n      \"confidence\": 0.95,\n      \"evidence_ids\": [\"ev-b06-prom\", \"ev-b06-log\", \"ev-b06-diff\", \"ev-b06-gitlog\"],\n      \"suspected_service\": \"catalog\",\n      \"suspected_commit_sha\": \"f6a7b8c9d006\"\n    },\n    {\n      \"claim\": \"The TypeError in catalog is caused by the new orjson version (3.11.0) which does not support Decimal type serialization.\",\n      \"confidence\": 0.9,\n      \"evidence_ids\": [\"ev-b06-log\", \"ev-b06-diff\", \"ev-b06-gitlog\"],\n      \"suspected_service\": \"catalog\",\n      \"suspected_commit_sha\": \"f6a7b8c9d006\"\n    }\n  ],\n  \"abstain_reason\": null\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2822225800,
+    "load_duration": 3615000,
+    "prompt_eval_count": 1470,
+    "prompt_eval_cached_count": 1469,
+    "prompt_eval_duration": 13503000,
+    "eval_count": 250,
+    "eval_duration": 2716179000,
+    "_wall_s": 2.824
+  }
+}

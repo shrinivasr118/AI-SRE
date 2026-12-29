@@ -1,0 +1,89 @@
+{
+  "case_id": "case-06-multi-05",
+  "incident_id": "inc-b06",
+  "category": "single_commit",
+  "dev_scenario_id": "multi-05",
+  "incident_description": "catalog 5xx error rate jumped to 40% after deploy f6a7b8c9d006.",
+  "ground_truth": {
+    "culprit_commit_sha": "f6a7b8c9d006",
+    "culprit_service": "catalog",
+    "correct_evidence_ids": [
+      "ev-b06-diff",
+      "ev-b06-dep",
+      "ev-b06-log"
+    ],
+    "abstain_expected": false
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b06-prom",
+      "incident_id": "inc-b06",
+      "kind": "promql",
+      "source": "catalog_5xx_rate",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "3e366631f5280d8833f07a7dfc478880436d6a6a6f01205ce9320c9b00bc9be8",
+      "summary": "catalog 5xx=40% starting at 10:12Z.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b06-trace",
+      "incident_id": "inc-b06",
+      "kind": "trace_summary",
+      "source": "jaeger:catalog",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "219b152f136343b2e9681b028f03aad8157ea42efe049484107ed80bbce161f0",
+      "summary": "catalog /items raises TypeError during JSON serialization.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b06-log",
+      "incident_id": "inc-b06",
+      "kind": "log_excerpt",
+      "source": "catalog/app.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "bde17d5faa640ee3b735a4a9406c62296194d760d5d7b3b3dbc05bd3a4b9b813",
+      "summary": "TypeError: Object of type Decimal is not JSON serializable (orjson 3.11.0)",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b06-graph",
+      "incident_id": "inc-b06",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "ac579cb813dc5dd3c60b93e66fc5424f2cb9f1eb6e31f33b7c8491faf21d2fbd",
+      "summary": "gateway -> catalog -> postgres.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b06-dep",
+      "incident_id": "inc-b06",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "00deeefb02da9db3ce1039b45ca8711888b78b65d39015688614c3d37fd8d492",
+      "summary": "10:10Z catalog deployed f6a7b8c9d006 (kind=code, prev=4455667788ee).",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b06-gitlog",
+      "incident_id": "inc-b06",
+      "kind": "git_log",
+      "source": "shoplab/catalog",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "4084dbb2056d68c5fb15aa7a6561f757ea7f01f2c96c51ca10e788180ded4bfc",
+      "summary": "f6a7b8c9d006 sync deps and docs\n4455667788ee chore: lint",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b06-diff",
+      "incident_id": "inc-b06",
+      "kind": "git_diff",
+      "source": "f6a7b8c9d006",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "4ee1b40c14159f9f37f01a8f59a1c64c0d3955a66bff69376fe3a6a5a2f5c60b",
+      "summary": "- orjson==3.9.15\n+ orjson==3.11.0\n+ # plus 40 lines of README formatting",
+      "untrusted": true
+    }
+  ]
+}

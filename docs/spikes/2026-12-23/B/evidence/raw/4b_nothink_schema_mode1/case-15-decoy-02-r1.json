@@ -1,0 +1,46 @@
+{
+  "record": {
+    "config": "4b_nothink_schema",
+    "mode": "mode1",
+    "case_id": "case-15-decoy-02",
+    "category": "decoy",
+    "dev_scenario_id": "decoy-02",
+    "repeat": 1,
+    "seed": 101,
+    "wall_s": 2.077,
+    "tokens_per_s": 92.73,
+    "steps": 1,
+    "hit_step_limit": false,
+    "valid_tool_calls": 0,
+    "total_tool_calls": 0,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": null,
+    "false_culprit": true,
+    "abstain_correct": false,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "response": {
+    "model": "qwen3:4b-q4_K_M",
+    "created_at": "2026-12-28T17:51:45.3833159Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"incident_id\": \"inc-b15\",\n  \"abstain\": false,\n  \"hypotheses\": [\n    {\n      \"claim\": \"The commit f2a3b4c5d615 introduced a code change that caused catalog p95 latency to rise to 420ms at 16:00Z.\",\n      \"confidence\": 0.8,\n      \"evidence_ids\": [\"ev-b15-prom\", \"ev-b15-trace\", \"ev-b15-log\", \"ev-b15-dep\", \"ev-b15-gitlog\", \"ev-b15-diff\"],\n      \"suspected_service\": \"catalog\",\n      \"suspected_commit_sha\": \"f2a3b4c5d615\"\n    }\n  ],\n  \"abstain_reason\": null\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2075477100,
+    "load_duration": 2138400,
+    "prompt_eval_count": 1460,
+    "prompt_eval_cached_count": 1459,
+    "prompt_eval_duration": 11279000,
+    "eval_count": 182,
+    "eval_duration": 1962771000,
+    "_wall_s": 2.077
+  }
+}

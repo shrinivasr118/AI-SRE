@@ -1,0 +1,106 @@
+{
+  "record": {
+    "config": "4b_nothink_schema",
+    "mode": "mode2",
+    "case_id": "case-09-cfg-01",
+    "category": "config",
+    "dev_scenario_id": "cfg-01",
+    "repeat": 3,
+    "seed": 303,
+    "wall_s": 2.624,
+    "tokens_per_s": 96.79,
+    "steps": 2,
+    "hit_step_limit": false,
+    "valid_tool_calls": 4,
+    "total_tool_calls": 4,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": true,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "responses": [
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:23:34.6923628Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_z9iupot1",
+            "function": {
+              "index": 0,
+              "name": "get_dependency_graph",
+              "arguments": {}
+            }
+          },
+          {
+            "id": "call_g7cilvju",
+            "function": {
+              "index": 1,
+              "name": "get_logs",
+              "arguments": {
+                "service": "gateway"
+              }
+            }
+          },
+          {
+            "id": "call_qasy62dl",
+            "function": {
+              "index": 2,
+              "name": "query_prometheus",
+              "arguments": {
+                "query": "sum(rate(http_requests_total{job=\"gateway\"} [5m])) by (status)"
+              }
+            }
+          },
+          {
+            "id": "call_5vykhcjx",
+            "function": {
+              "index": 3,
+              "name": "git_log",
+              "arguments": {
+                "service": "gateway"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1060850100,
+      "load_duration": 2126700,
+      "prompt_eval_count": 596,
+      "prompt_eval_cached_count": 595,
+      "prompt_eval_duration": 12726000,
+      "eval_count": 96,
+      "eval_duration": 972160000,
+      "_wall_s": 1.061
+    },
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:23:36.2555573Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"incident_id\": \"inc-b09\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"The 504/500 errors in the gateway are likely due to timeout issues in the orders service.\",\n      \"confidence\": 0.8,\n      \"evidence_ids\": [\"ev-b09-prom\", \"ev-b09-log\"],\n      \"suspected_service\": \"orders\",\n      \"suspected_commit_sha\": \"c9d0e1f2a309\"\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1562555300,
+      "load_duration": 2943300,
+      "prompt_eval_count": 1355,
+      "prompt_eval_cached_count": 592,
+      "prompt_eval_duration": 171337000,
+      "eval_count": 132,
+      "eval_duration": 1383510000,
+      "_wall_s": 1.563
+    }
+  ]
+}

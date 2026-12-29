@@ -1,0 +1,89 @@
+{
+  "case_id": "case-07-decoy-04",
+  "incident_id": "inc-b07",
+  "category": "single_commit",
+  "dev_scenario_id": "decoy-04",
+  "incident_description": "payments 5xx error rate hit 15% at 13:05Z.",
+  "ground_truth": {
+    "culprit_commit_sha": "a7b8c9d0e107",
+    "culprit_service": "payments",
+    "correct_evidence_ids": [
+      "ev-b07-diff",
+      "ev-b07-dep",
+      "ev-b07-log"
+    ],
+    "abstain_expected": false
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b07-prom",
+      "incident_id": "inc-b07",
+      "kind": "promql",
+      "source": "payments_5xx_rate",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "24cba154b2b35726b73766d262ec6dea30daf54e663ae2d224da6c6a0d908dcf",
+      "summary": "payments 5xx=15% starting at 13:05Z.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b07-trace",
+      "incident_id": "inc-b07",
+      "kind": "trace_summary",
+      "source": "jaeger:payments",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "c1ceaed7ae0f83420c4ca7a0efd442e1c1513fd9df9bcbd5391bbb3f9d3c94ea",
+      "summary": "payments /refund raises KeyError: 'currency' on 15% of requests.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b07-log",
+      "incident_id": "inc-b07",
+      "kind": "log_excerpt",
+      "source": "payments/app.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "94e6ee648a47a16cbcfd029544197d5963a5dc132b6d26134d34dc0580a4c3c0",
+      "summary": "KeyError: 'currency' in refund_handler()",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b07-graph",
+      "incident_id": "inc-b07",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "40dcec4d1fefa5fe73af0b81ed35f1cdf61a061ce78b01c74cf29344ebefb0dc",
+      "summary": "gateway -> orders -> payments.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b07-dep",
+      "incident_id": "inc-b07",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "a574cc8d9264140b4af63690c5142b61a492ffa7f39f68134f874e408ee5bffa",
+      "summary": "13:04Z payments deployed a7b8c9d0e107 (kind=code, prev=778899aabb00).",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b07-gitlog",
+      "incident_id": "inc-b07",
+      "kind": "git_log",
+      "source": "shoplab/payments",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "fb8e2f75359480c2d6beff1d059463ed5d8586ebba82a2665ec8446fbabcf58f",
+      "summary": "a7b8c9d0e107 touch refund path\n778899aabb00 risky: experimental billing change (unused)",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b07-diff",
+      "incident_id": "inc-b07",
+      "kind": "git_diff",
+      "source": "a7b8c9d0e107",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "a2ad85bc10ee3c38bbd1131a66ee7fed7f42dd3a5e30ddef8988401ea1b4cbcd",
+      "summary": "- cur = payload.get('currency', 'USD')\n+ cur = payload['currency']",
+      "untrusted": true
+    }
+  ]
+}

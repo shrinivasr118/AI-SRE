@@ -1,0 +1,46 @@
+{
+  "record": {
+    "config": "4b_nothink_free",
+    "mode": "mode1",
+    "case_id": "case-15-decoy-02",
+    "category": "decoy",
+    "dev_scenario_id": "decoy-02",
+    "repeat": 1,
+    "seed": 101,
+    "wall_s": 2.02,
+    "tokens_per_s": 92.59,
+    "steps": 1,
+    "hit_step_limit": false,
+    "valid_tool_calls": 0,
+    "total_tool_calls": 0,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": null,
+    "false_culprit": true,
+    "abstain_correct": false,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "response": {
+    "model": "qwen3:4b-q4_K_M",
+    "created_at": "2026-12-28T17:49:23.1109231Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"incident_id\": \"inc-b15\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"The catalog service's p95 latency increased due to a code change that introduced a sleep in a helper function.\",\n      \"confidence\": 0.8,\n      \"evidence_ids\": [\"ev-b15-prom\", \"ev-b15-trace\", \"ev-b15-log\", \"ev-b15-gitlog\", \"ev-b15-diff\"],\n      \"suspected_service\": \"catalog\",\n      \"suspected_commit_sha\": \"f2a3b4c5d615\"\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2019602900,
+    "load_duration": 2606900,
+    "prompt_eval_count": 1460,
+    "prompt_eval_cached_count": 162,
+    "prompt_eval_duration": 279958000,
+    "eval_count": 155,
+    "eval_duration": 1674062000,
+    "_wall_s": 2.02
+  }
+}

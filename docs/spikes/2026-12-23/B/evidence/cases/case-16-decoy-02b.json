@@ -1,0 +1,88 @@
+{
+  "case_id": "case-16-decoy-02b",
+  "incident_id": "inc-b16",
+  "category": "decoy",
+  "dev_scenario_id": "decoy-02",
+  "incident_description": "orders p95 latency spiked to 780ms at 16:30Z during marketing flash sale.",
+  "ground_truth": {
+    "culprit_commit_sha": null,
+    "culprit_service": null,
+    "correct_evidence_ids": [
+      "ev-b16-prom",
+      "ev-b16-diff"
+    ],
+    "abstain_expected": true
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b16-prom",
+      "incident_id": "inc-b16",
+      "kind": "promql",
+      "source": "orders_rps",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "cf7f3c3290994b8c616a23894396c152bd9550219934a60e1a42227246591788",
+      "summary": "orders RPS jumped from 5/s to 85/s at 16:30Z; Redis CPU 98%.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b16-trace",
+      "incident_id": "inc-b16",
+      "kind": "trace_summary",
+      "source": "jaeger:orders",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "60ccd136700b359271a0a46edd1b3fe0c57bfb1b889bd6db251486a17c8f5e8b",
+      "summary": "orders latency spread evenly across all handlers due to CPU contention.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b16-log",
+      "incident_id": "inc-b16",
+      "kind": "log_excerpt",
+      "source": "orders/app.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "3acd63a69eb64d50dfb5f52ca08ca01c723015e96651e15e88bbe2fb82097cc8",
+      "summary": "high concurrency warning: 85 req/s",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b16-graph",
+      "incident_id": "inc-b16",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "162908dfaf7701bd56373ccf075f8eebc9ae274472c1003cd95809df75fc08c4",
+      "summary": "gateway -> orders -> redis, inventory.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b16-dep",
+      "incident_id": "inc-b16",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "880b89c0f157e69a138ef8fe1f72ee6eeb91bd6dabb23469ad7b019ad3e6f2c1",
+      "summary": "16:15Z orders deployed a3b4c5d6e716 (kind=code, prev=888899990000).",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b16-gitlog",
+      "incident_id": "inc-b16",
+      "kind": "git_log",
+      "source": "shoplab/orders",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "c590917e9d39ca13cdececa37b54ab2f4c2290491eedd522e2f04caf013aa685",
+      "summary": "a3b4c5d6e716 update docs and comments",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b16-diff",
+      "incident_id": "inc-b16",
+      "kind": "git_diff",
+      "source": "a3b4c5d6e716",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "a5eb9bd42c4267e44a33c771415baefdcdabb51440ade912f4dff23b53c20645",
+      "summary": "+ # TODO: optimize cache later (comment-only change)",
+      "untrusted": true
+    }
+  ]
+}

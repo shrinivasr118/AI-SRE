@@ -1,0 +1,89 @@
+{
+  "case_id": "case-09-cfg-01",
+  "incident_id": "inc-b09",
+  "category": "config",
+  "dev_scenario_id": "cfg-01",
+  "incident_description": "gateway returning 504/500 on 35% of requests after config deploy at 15:00Z.",
+  "ground_truth": {
+    "culprit_commit_sha": "c9d0e1f2a309",
+    "culprit_service": "gateway",
+    "correct_evidence_ids": [
+      "ev-b09-diff",
+      "ev-b09-dep",
+      "ev-b09-log"
+    ],
+    "abstain_expected": false
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b09-prom",
+      "incident_id": "inc-b09",
+      "kind": "promql",
+      "source": "gateway_5xx",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "d0922af57dd6c62bfec0a6dbf115ad27c80ec19deb77ac31320608ddbdb60556",
+      "summary": "gateway 5xx=35%; orders 5xx=0%, orders p95=45ms.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b09-trace",
+      "incident_id": "inc-b09",
+      "kind": "trace_summary",
+      "source": "jaeger:gateway",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "96b6468997adf3969967fcdefc163499474230215f14c62e8af4458caef43856",
+      "summary": "gateway httpx client times out at 20ms while orders responds in 35ms.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b09-log",
+      "incident_id": "inc-b09",
+      "kind": "log_excerpt",
+      "source": "gateway/app.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "2cea65acef973b5c0b7659d63fe3d8ef4871720b07b1002f545a39776af4acc9",
+      "summary": "httpx.ReadTimeout: timed out after 0.02s",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b09-graph",
+      "incident_id": "inc-b09",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "5b2e0a621aaf591a2e788562ff1af5791017543b904131f399533bb2ed67c536",
+      "summary": "gateway -> orders -> inventory.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b09-dep",
+      "incident_id": "inc-b09",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "5fa313c1729910073e85c2dd55f4c0e4a4dbcf68f946eb0ae6a28ae8bbf84875",
+      "summary": "14:59Z gateway deployed c9d0e1f2a309 (kind=config, prev=111122223333).",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b09-gitlog",
+      "incident_id": "inc-b09",
+      "kind": "git_log",
+      "source": "shoplab/gateway",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "f71cfc12b15a76e1f21602486e9e4278279d3aca7dd1a5a25d87ba23f2baba26",
+      "summary": "c9d0e1f2a309 tune gateway settings\n111122223333 chore: format",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b09-diff",
+      "incident_id": "inc-b09",
+      "kind": "git_diff",
+      "source": "c9d0e1f2a309",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "9c4de2b6d24be34be73f08daf4749f80cb2f55eaa47f40957c77ca9f21fd6693",
+      "summary": "- ORDERS_TIMEOUT_S=5.0\n+ ORDERS_TIMEOUT_S=0.02",
+      "untrusted": true
+    }
+  ]
+}

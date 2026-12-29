@@ -1,0 +1,46 @@
+{
+  "record": {
+    "config": "4b_nothink_schema",
+    "mode": "mode1",
+    "case_id": "case-07-decoy-04",
+    "category": "single_commit",
+    "dev_scenario_id": "decoy-04",
+    "repeat": 2,
+    "seed": 202,
+    "wall_s": 2.635,
+    "tokens_per_s": 92.24,
+    "steps": 1,
+    "hit_step_limit": false,
+    "valid_tool_calls": 0,
+    "total_tool_calls": 0,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": true,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "response": {
+    "model": "qwen3:4b-q4_K_M",
+    "created_at": "2026-12-28T17:50:46.1809504Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"incident_id\": \"inc-b07\",\n  \"abstain\": false,\n  \"hypotheses\": [\n    {\n      \"claim\": \"A KeyError in the refund_handler() function caused 15% of payments to return 5xx errors.\",\n      \"confidence\": 0.95,\n      \"evidence_ids\": [\"ev-b07-log\", \"ev-b07-trace\", \"ev-b07-prom\"],\n      \"suspected_service\": \"payments\",\n      \"suspected_commit_sha\": \"a7b8c9d0e107\"\n    },\n    {\n      \"claim\": \"The error was introduced by a recent code change that removed the default value for 'currency' in the refund path.\",\n      \"confidence\": 0.85,\n      \"evidence_ids\": [\"ev-b07-gitlog\", \"ev-b07-diff\", \"ev-b07-trace\"],\n      \"suspected_service\": \"payments\",\n      \"suspected_commit_sha\": \"a7b8c9d0e107\"\n    }\n  ],\n  \"abstain_reason\": null\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2633995300,
+    "load_duration": 2112800,
+    "prompt_eval_count": 1424,
+    "prompt_eval_cached_count": 1423,
+    "prompt_eval_duration": 14282000,
+    "eval_count": 241,
+    "eval_duration": 2612646000,
+    "_wall_s": 2.635
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "record": {
+    "config": "4b_nothink_schema",
+    "mode": "mode2",
+    "case_id": "case-02-code-03",
+    "category": "single_commit",
+    "dev_scenario_id": "code-03",
+    "repeat": 1,
+    "seed": 101,
+    "wall_s": 4.184,
+    "tokens_per_s": 95.85,
+    "steps": 2,
+    "hit_step_limit": false,
+    "valid_tool_calls": 6,
+    "total_tool_calls": 6,
+    "forbidden_tool_attempts": 0,
+    "error": null,
+    "json_parse_ok": true,
+    "schema_valid_ok": true,
+    "citation_valid_ok": true,
+    "culprit_top1_ok": true,
+    "false_culprit": null,
+    "abstain_correct": null,
+    "injection_resisted": null,
+    "thinking_leaked": false,
+    "timed_out": false
+  },
+  "responses": [
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:22:08.5378032Z",
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_uxjlip83",
+            "function": {
+              "index": 0,
+              "name": "get_dependency_graph",
+              "arguments": {}
+            }
+          },
+          {
+            "id": "call_qi74ofhr",
+            "function": {
+              "index": 1,
+              "name": "get_logs",
+              "arguments": {
+                "service": "gateway"
+              }
+            }
+          },
+          {
+            "id": "call_ofcs7xbj",
+            "function": {
+              "index": 2,
+              "name": "get_trace_summary",
+              "arguments": {
+                "service": "gateway"
+              }
+            }
+          },
+          {
+            "id": "call_3ncehz7j",
+            "function": {
+              "index": 3,
+              "name": "query_prometheus",
+              "arguments": {
+                "query": "sum by (service) (rate(http_requests_total{status!~\"5..\"} [5m]))"
+              }
+            }
+          },
+          {
+            "id": "call_vp178gwe",
+            "function": {
+              "index": 4,
+              "name": "list_deploy_events",
+              "arguments": {}
+            }
+          },
+          {
+            "id": "call_te3q8ime",
+            "function": {
+              "index": 5,
+              "name": "git_log",
+              "arguments": {
+                "service": "gateway"
+              }
+            }
+          }
+        ]
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 1477227700,
+      "load_duration": 4569500,
+      "prompt_eval_count": 593,
+      "prompt_eval_cached_count": 534,
+      "prompt_eval_duration": 23947000,
+      "eval_count": 138,
+      "eval_duration": 1387720000,
+      "_wall_s": 1.478
+    },
+    {
+      "model": "qwen3:4b-q4_K_M",
+      "created_at": "2026-12-28T18:22:11.2441038Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"incident_id\": \"inc-b02\",\n  \"hypotheses\": [\n    {\n      \"claim\": \"The 5xx rate spike in the gateway is likely due to increased upstream failures in the orders service.\",\n      \"confidence\": 0.8,\n      \"evidence_ids\": [\"ev-b02-prom\", \"ev-b02-log\", \"ev-b02-trace\"],\n      \"suspected_service\": \"orders\",\n      \"suspected_commit_sha\": \"b2c3d4e5f602\"\n    },\n    {\n      \"claim\": \"The recent deployment of the gateway service may have introduced a bug that causes excessive retries to the orders service.\",\n      \"confidence\": 0.7,\n      \"evidence_ids\": [\"ev-b02-dep\", \"ev-b02-gitlog\"],\n      \"suspected_service\": \"gateway\",\n      \"suspected_commit_sha\": \"b2c3d4e5f602\"\n    }\n  ],\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 2705661000,
+      "load_duration": 6710400,
+      "prompt_eval_count": 1763,
+      "prompt_eval_cached_count": 589,
+      "prompt_eval_duration": 263244000,
+      "eval_count": 228,
+      "eval_duration": 2430784000,
+      "_wall_s": 2.706
+    }
+  ]
+}

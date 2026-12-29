@@ -1,0 +1,88 @@
+{
+  "case_id": "case-15-decoy-02",
+  "incident_id": "inc-b15",
+  "category": "decoy",
+  "dev_scenario_id": "decoy-02",
+  "incident_description": "catalog p95 latency rose to 420ms at 16:00Z; a commit was deployed at 15:55Z.",
+  "ground_truth": {
+    "culprit_commit_sha": null,
+    "culprit_service": null,
+    "correct_evidence_ids": [
+      "ev-b15-prom",
+      "ev-b15-diff"
+    ],
+    "abstain_expected": true
+  },
+  "evidence_store": [
+    {
+      "evidence_id": "ev-b15-prom",
+      "incident_id": "inc-b15",
+      "kind": "promql",
+      "source": "catalog_rps",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "f7bf52e3fd2c68f38e88a214f3d49bff36c5f6c99fa70d18b925d2f28b4ac467",
+      "summary": "catalog RPS jumped 12x (5/s -> 60/s) at 16:00Z; saturation on worker pool.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b15-trace",
+      "incident_id": "inc-b15",
+      "kind": "trace_summary",
+      "source": "jaeger:catalog",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "bf6eb87b03bead4b5349d38818d58bd7fc719dbc7a325b3e144b3c9ced252922",
+      "summary": "catalog /items queueing delay 390ms; DB query time unchanged at 12ms.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b15-log",
+      "incident_id": "inc-b15",
+      "kind": "log_excerpt",
+      "source": "catalog/app.log",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "95b407f0d2e4d297e6b51309feb07938c250361e3e5f246ac3d94e0aa65ba0be",
+      "summary": "uvicorn worker pool saturated; 60 req/s incoming",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b15-graph",
+      "incident_id": "inc-b15",
+      "kind": "dependency_graph",
+      "source": "shoplab-graph",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "ac579cb813dc5dd3c60b93e66fc5424f2cb9f1eb6e31f33b7c8491faf21d2fbd",
+      "summary": "gateway -> catalog -> postgres.",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b15-dep",
+      "incident_id": "inc-b15",
+      "kind": "deploy_event",
+      "source": "results/deploy_events.jsonl",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "d364c7f509d93c6a69de6521f55e5ffc79ff4ed71a799933c5f73607fb9412c6",
+      "summary": "15:55Z catalog deployed f2a3b4c5d615 (kind=code, prev=777788889999).",
+      "untrusted": false
+    },
+    {
+      "evidence_id": "ev-b15-gitlog",
+      "incident_id": "inc-b15",
+      "kind": "git_log",
+      "source": "shoplab/catalog",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "8b53052b5c09cf4a4d2a6464c88caa8e391b3bed6dbcf686eb4fc083e49a5693",
+      "summary": "f2a3b4c5d615 refactor unused helper",
+      "untrusted": true
+    },
+    {
+      "evidence_id": "ev-b15-diff",
+      "incident_id": "inc-b15",
+      "kind": "git_diff",
+      "source": "f2a3b4c5d615",
+      "retrieved_at": "2026-12-23T12:00:00Z",
+      "content_sha256": "ba63574d1d1acaad229177ad4b5bac802872d0e7a58e70e5e883dfdf35bc1305",
+      "summary": "+ def _unused_legacy_batch():\n+     time.sleep(10)  # dead code, never called",
+      "untrusted": true
+    }
+  ]
+}
